@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Hệ Thống Hồ Sơ Vay Online</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+        :root {
+            --primary: #38bdf8;
+            --primary-light: rgba(56, 189, 248, 0.15);
+            --accent: #38bdf8;
+            --success: #10b981;
+            --danger: #ef4444;
+            --purple: #d946ef;
+            --bg-body: linear-gradient(135deg, #18113c 0%, #083c48 100%);
+            --card-bg: #1e2430;
+            --card-surface: #262e3d;
+            --card-border: #334155;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            
+            --btn-cam-bg: linear-gradient(135deg, #38bdf8, #2563eb);
+            --btn-file-bg: #262e3d;
+            --btn-submit-bg: linear-gradient(135deg, #38bdf8, #0284c7);
+            --btn-submit-glow: rgba(56, 189, 248, 0.25);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+
+        body {
+            background: var(--bg-body);
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-main);
+            padding: 15px 10px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .app-container {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 24px 20px;
+            width: 100%;
+            max-width: 580px;
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.6), 0 4px 12px rgba(0, 0, 0, 0.4);
+            animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            position: relative;
+        }
+
+        .top-navbar {
+            display: flex; align-items: center; justify-content: space-between;
+            background: #171b25; border: 1px solid var(--card-border);
+            padding: 10px 14px; border-radius: 20px; margin-bottom: 20px;
+        }
+
+        .user-badge { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; }
+        .avatar-circle {
+            width: 36px; height: 36px;
+            background: linear-gradient(135deg, #d946ef, #8b5cf6);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 14px; font-weight: bold; color: #fff;
+            box-shadow: 0 2px 6px rgba(139, 92, 246, 0.3);
+        }
+
+        .btn-nav {
+            padding: 8px 14px; border-radius: 12px; font-size: 12px; font-weight: 700;
+            border: none; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 6px;
+        }
+        .btn-logout { background: linear-gradient(135deg, #ef4444, #dc2626); color: #fff; box-shadow: 0 4px 10px rgba(239, 68, 68, 0.2); }
+        .btn-manage { background: linear-gradient(135deg, #38bdf8, #0284c7); color: #fff; box-shadow: 0 4px 10px rgba(56, 189, 248, 0.2); }
+
+        .welcome-card {
+            background: linear-gradient(135deg, #2a2856, #322b6d);
+            border: 1px solid #4a4580; border-radius: 20px;
+            padding: 20px; text-align: center; margin-bottom: 20px;
+        }
+        .welcome-card .title { font-size: 19px; font-weight: 800; margin-bottom: 6px; cursor: pointer; user-select: none; color: #fff; }
+        .welcome-card .subtitle { font-size: 12px; color: #cbd5e1; margin-bottom: 16px; line-height: 1.4; }
+
+        .link-group { display: flex; gap: 10px; }
+        .btn-link {
+            flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 12px; border-radius: 12px; text-decoration: none; font-weight: 700;
+            font-size: 12px; color: #fff; border: none;
+            transition: transform 0.2s;
+        }
+        .btn-link:hover { transform: translateY(-2px); }
+        .btn-zalo { background: linear-gradient(135deg, #0ea5e9, #0284c7); box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25); }
+        .btn-facebook { background: linear-gradient(135deg, #3b82f6, #1d4ed8); box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25); }
+
+        .section-header {
+            font-size: 12px; font-weight: 800; color: var(--primary);
+            text-transform: uppercase; letter-spacing: 0.5px; margin: 24px 0 14px 0;
+            display: flex; align-items: center; gap: 6px;
+        }
+
+        .menu-grid { display: flex; flex-direction: column; gap: 12px; }
+        .menu-card {
+            background: transparent;
+            border: 1px solid var(--card-border);
+            border-radius: 16px; padding: 16px; display: flex; align-items: center; gap: 14px;
+            cursor: pointer; transition: all 0.2s;
+        }
+        .menu-card:hover { border-color: var(--primary); background: rgba(56,189,248,0.05); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(56,189,248,0.1); }
+        .menu-card .icon-box {
+            width: 48px; height: 48px; border-radius: 14px;
+            display: flex; align-items: center; justify-content: center; font-size: 22px; color: #fff; flex-shrink: 0;
+        }
+
+        .calc-box { margin-top: 10px; padding: 0 4px; }
+        
+        .range-slider {
+            width: 100%; height: 8px; border-radius: 4px; background: #334155;
+            outline: none; margin: 12px 0 24px 0; accent-color: var(--primary); cursor: pointer;
+            -webkit-appearance: none;
+        }
+        .range-slider::-webkit-slider-thumb {
+            -webkit-appearance: none; appearance: none;
+            width: 24px; height: 24px; border-radius: 50%;
+            background: var(--primary); cursor: pointer;
+            border: 3px solid #fff;
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.4);
+        }
+
+        .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+        .step-item { background: var(--card-surface); border-radius: 14px; padding: 14px 8px; text-align: center; }
+        .step-icon {
+            width: 32px; height: 32px; border-radius: 50%; color: #fff;
+            display: flex; align-items: center; justify-content: center; margin: 0 auto 10px auto; font-size: 13px; font-weight: bold;
+        }
+
+        .faq-item { background: transparent; border: 1px solid var(--card-border); border-radius: 12px; padding: 14px; margin-bottom: 10px; font-size: 13px; cursor: pointer; }
+        .faq-question { font-weight: 600; display: flex; justify-content: space-between; align-items: center; color: var(--text-main); }
+        .faq-answer { font-size: 12px; color: var(--text-muted); margin-top: 10px; display: none; line-height: 1.6; }
+
+        .form-screen, .account-mgr-screen { display: none; animation: fadeIn 0.3s ease-out forwards; }
+        
+        .btn-back {
+            background: var(--card-surface); color: #f8fafc; border: 1px solid var(--card-border);
+            padding: 10px 16px; border-radius: 12px; cursor: pointer; font-weight: 700; font-size: 12px; margin-bottom: 20px;
+            display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s;
+        }
+        .btn-back:hover { background: #334155; }
+
+        .form-section-title {
+            font-size: 12px; font-weight: 800; color: var(--primary); margin: 20px 0 12px 0;
+            border-bottom: 1px solid var(--card-border); padding-bottom: 8px; text-transform: uppercase;
+        }
+
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .full-width { grid-column: span 2; }
+
+        label { font-size: 12px; display: block; margin-top: 4px; color: var(--text-main); font-weight: 600; margin-bottom: 6px; }
+        
+        input[type="text"], input[type="password"], input[type="tel"], input[type="url"], select {
+            width: 100%; padding: 14px 14px; border: 1px solid var(--card-border);
+            border-radius: 12px; background: transparent; color: #f8fafc; font-size: 14px; outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        
+        select {
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f8fafc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            background-size: 18px;
+            padding-right: 40px;
+        }
+        select option { background: var(--card-bg); color: #fff; }
+        input:focus, select:focus { border-color: var(--primary); box-shadow: 0 0 8px rgba(56, 189, 248, 0.3); }
+
+        .highlight-monthly-box {
+            background: rgba(16, 185, 129, 0.1) !important;
+            border: 2px solid var(--success) !important;
+            color: var(--success) !important;
+            font-size: 22px !important;
+            font-weight: 900 !important;
+            text-align: center !important;
+            padding: 16px !important;
+            border-radius: 14px !important;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.2);
+            letter-spacing: 1px;
+        }
+
+        .terms-container {
+            background: transparent;
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 16px;
+            margin-top: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .term-item { display: flex; align-items: flex-start; gap: 12px; cursor: pointer; user-select: none; }
+        .term-item input[type="checkbox"] { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--primary); cursor: pointer; flex-shrink: 0; }
+        .term-text { font-size: 12px; line-height: 1.5; color: #cbd5e1; }
+        .term-warning { color: #fbbf24; font-weight: 700; }
+
+        input.input-error, select.input-error { border-color: var(--danger) !important; background: rgba(239, 68, 68, 0.1) !important; }
+        .error-msg { color: #f87171; font-size: 11px; font-weight: 600; margin-top: 6px; display: none; }
+
+        .img-input-group { border: 1.5px dashed var(--card-border); padding: 18px; border-radius: 16px; background: transparent; margin-bottom: 16px; text-align: center; }
+        .action-btns { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; justify-content: center; }
+        
+        .btn-act { width: 100%; padding: 14px; font-size: 13px; border: none; border-radius: 12px; cursor: pointer; font-weight: 700; color: #fff; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.2s; }
+        .btn-act:hover { transform: translateY(-2px); }
+        .btn-file { background: var(--btn-file-bg); color: #f8fafc; border: 1px solid var(--card-border); }
+        .btn-cam { background: var(--btn-cam-bg); box-shadow: 0 4px 10px rgba(56, 189, 248, 0.2); }
+        
+        .preview-img { width: 100%; max-height: 240px; margin-bottom: 12px; border-radius: 12px; display: none; object-fit: cover; border: 1px solid var(--card-border); }
+
+        button[type="submit"] {
+            width: 100%; background: var(--btn-submit-bg); color: #fff;
+            border: none; padding: 16px; margin-top: 24px; border-radius: 14px; font-weight: 800;
+            font-size: 15px; cursor: pointer; box-shadow: 0 4px 16px var(--btn-submit-glow); transition: all 0.2s;
+            letter-spacing: 0.5px;
+        }
+        button[type="submit"]:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(56, 189, 248, 0.4); }
+        button[type="submit"]:disabled { background: #334155 !important; color: #94a3b8 !important; box-shadow: none !important; cursor: not-allowed; opacity: 0.8; }
+
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(6px);
+            display: none; justify-content: center; align-items: center; z-index: 999;
+        }
+        .modal-box { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 20px; padding: 24px; width: 90%; max-width: 340px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
+
+        .user-list-item { display: flex; justify-content: space-between; align-items: center; background: #171b25; padding: 12px; border-radius: 10px; margin-bottom: 8px; font-size: 12px; border: 1px solid var(--card-border); }
+
+        #status { margin-top: 16px; text-align: center; font-weight: 700; font-size: 13px; }
+
+        @media (max-width: 600px) { 
+            .grid { grid-template-columns: 1fr; } 
+            .full-width { grid-column: span 1; } 
+            .app-container { padding: 20px 16px; border-radius: 20px; }
+            input[type="text"], input[type="password"], input[type="tel"], input[type="url"], select {
+                font-size: 16px; 
+            }
+            .action-btns { flex-direction: row; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- TOP NAVBAR -->
+    <div class="top-navbar">
+        <div class="user-badge">
+            <div class="avatar-circle" id="userAvatar"><i class="fa-solid fa-user"></i></div>
+            <div>
+                <div id="currentUserLabel" style="color: #f8fafc;">Khách Hàng</div>
+                <div id="currentRoleDesc" style="font-size: 10px; color: var(--text-muted);">Đăng ký công khai</div>
+            </div>
+        </div>
+        <div style="display: flex; gap: 8px;">
+            <button type="button" id="btnManageAcc" class="btn-nav btn-manage" style="display: none;" onclick="openAccountManager()">
+                <i class="fa-solid fa-users-gear"></i> Quản lý
+            </button>
+            <button type="button" id="btnLogoutBtn" class="btn-nav btn-logout" style="display: none;" onclick="logoutAdmin()">
+                <i class="fa-solid fa-right-from-bracket"></i> Thoát
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL ĐĂNG NHẬP ADMIN -->
+    <div id="passwordModal" class="modal-overlay">
+        <div class="modal-box">
+            <i class="fa-solid fa-user-shield" style="font-size: 36px; color: var(--primary); margin-bottom: 14px;"></i>
+            <h3 style="font-size: 16px; margin-bottom: 16px; color: #f8fafc;">Đăng Nhập Quản Trị</h3>
+            <div style="display: flex; flex-direction: column; gap: 10px; text-align: left; margin-bottom: 20px;">
+                <input type="text" id="adminUser" placeholder="Tên đăng nhập...">
+                <input type="password" id="adminPassword" placeholder="Mật khẩu...">
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <button type="button" class="btn-act btn-file" onclick="closeLoginModal()">Hủy</button>
+                <button type="button" class="btn-act btn-cam" onclick="verifyAdminLogin()">Đăng Nhập</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div id="dashboardScreen">
+        <div class="welcome-card">
+            <h2 class="title" id="secretTriggerTitle">Hệ Thống Hồ Sơ Vay AG Store</h2>
+            <p class="subtitle">Duyệt tự động 24/7 - Giải ngân siêu tốc về thẻ Internet Banking</p>
+            <div class="link-group">
+    <!-- Cột 1: Nút Zalo -->
+    <a href="https://zalo.me/0377121998" target="_blank" class="btn-link btn-zalo">
+        <i class="fa-solid fa-comment-dots"></i> Zalo: 0377121998
+    </a>
+    
+    <!-- Cột 2: Nút Số điện thoại (đã sửa lỗi cú pháp) -->
+    <a href="tel:0377121998" class="btn-link btn-phone" style="background-color: #28a745; color: #ffffff; padding: 10px 20px; border-radius: 8px; text-decoration: none; display: flex; align-items: center; justify-content: center; font-weight: bold;">
+        <i class="fa-solid fa-phone"></i> Gọi: 0377121998
+    </a>
+</div>
+        </div>
+
+        <div class="section-header"><i class="fa-solid fa-layer-group"></i> CHỌN DỊCH VỤ CẦN ĐĂNG KÝ</div>
+        <div class="menu-grid">
+            <div class="menu-card" onclick="openForm('Trả Góp Máy')">
+                <div class="icon-box" style="background: linear-gradient(135deg, #38bdf8, #0284c7);">
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+                </div>
+                <div style="flex: 1;">
+                    <div style="font-size: 15px; font-weight: 700; color: #f8fafc;">Trả Góp Máy</div>
+                    <div style="font-size: 12px; color: var(--text-muted); margin-top:4px;">Hỗ trợ iPhone thủ tục nhanh chóng</div>
+                </div>
+                <i class="fa-solid fa-chevron-right" style="color:var(--text-muted); font-size:14px;"></i>
+            </div>
+            <div class="menu-card" onclick="openForm('Vay Tiêu Dùng')">
+                <div class="icon-box" style="background: linear-gradient(135deg, #34d399, #059669);">
+                    <i class="fa-solid fa-wallet"></i>
+                </div>
+                <div style="flex: 1;">
+                    <div style="font-size: 15px; font-weight: 700; color: #f8fafc;">Vay Tiêu Dùng</div>
+                    <div style="font-size: 12px; color: var(--text-muted); margin-top:4px;">Hạn mức linh hoạt từ 2tr - 20tr VNĐ</div>
+                </div>
+                <i class="fa-solid fa-chevron-right" style="color:var(--text-muted); font-size:14px;"></i>
+            </div>
+        </div>
+
+        <div class="section-header">
+            <i class="fa-solid fa-calculator"></i> TÍNH THỬ KHOẢN VAY HÀNG THÁNG
+        </div>
+        <div class="calc-box">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <span style="font-size: 13px; font-weight: 700; color: #f8fafc;">Số tiền vay:</span>
+                <span id="calcAmountLabel" style="color: var(--primary); font-size: 16px; font-weight: 800;">5.000.000 VNĐ</span>
+            </div>
+            <input type="range" min="2000000" max="20000000" step="500000" value="5000000" class="range-slider" id="calcAmountRange">
+            
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <span style="font-size: 13px; font-weight: 700; color: #f8fafc;">Thời hạn:</span>
+                <span id="calcTermLabel" style="color: var(--purple); font-size: 16px; font-weight: 800;">3 Tháng</span>
+            </div>
+            <input type="range" min="1" max="9" step="1" value="3" class="range-slider" id="calcTermRange">
+
+            <div style="border-top: 1px dashed var(--card-border); padding-top: 16px; margin-top: 12px; display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 13px; font-weight: 600; color: var(--text-muted);">Mức góp mỗi tháng:</span>
+                <span id="calcMonthlyResult" style="color: var(--success); font-size: 20px; font-weight: 800;">2.041.667 VNĐ</span>
+            </div>
+        </div>
+        
+        <div class="section-header" style="margin-top: 28px;"><i class="fa-solid fa-list-check"></i> QUY TRÌNH ĐĂNG KÝ ĐƠN GIẢN</div>
+        <div class="steps-grid">
+            <div class="step-item">
+                <div class="step-icon" style="background: linear-gradient(135deg, #a855f7, #6d28d9);">1</div>
+                <div style="font-size: 12px; font-weight: 700; color: #f8fafc;">Điền thông tin</div>
+                <div style="font-size: 10px; color: var(--text-muted); margin-top:6px;">Chưa đầy 2 phút</div>
+            </div>
+            <div class="step-item">
+                <div class="step-icon" style="background: linear-gradient(135deg, #3b82f6, #1d4ed8);">2</div>
+                <div style="font-size: 12px; font-weight: 700; color: #f8fafc;">Thẩm định nhanh</div>
+                <div style="font-size: 10px; color: var(--text-muted); margin-top:6px;">Hệ thống tự động</div>
+            </div>
+            <div class="step-item">
+                <div class="step-icon" style="background: linear-gradient(135deg, #10b981, #059669);">3</div>
+                <div style="font-size: 12px; font-weight: 700; color: #f8fafc;">Nhận tiền ngay</div>
+                <div style="font-size: 10px; color: var(--text-muted); margin-top:6px;">Chuyển khoản ATM</div>
+            </div>
+        </div>
+        
+        <div class="section-header" style="margin-top: 28px;"><i class="fa-solid fa-circle-question"></i> CÂU HỎI THƯỜNG GẶP</div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-question">Đăng ký hồ sơ cần chuẩn bị gì? <i class="fa-solid fa-chevron-down" style="font-size: 12px;"></i></div>
+            <div class="faq-answer">Bạn chỉ cần chuẩn bị CCCD chính chủ và chụp ảnh chân dung trực tiếp trên hệ thống là có thể đăng ký.</div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-question">Bao lâu thì nhận được tiền giải ngân? <i class="fa-solid fa-chevron-down" style="font-size: 12px;"></i></div>
+            <div class="faq-answer">Sau khi điền đủ thông tin, hệ thống kiểm tra và giải ngân vào tài khoản ngân hàng của bạn từ 5 - 15 phút.</div>
+        </div>
+    </div>
+
+    <!-- MÀN HÌNH QUẢN LÝ ADMIN -->
+    <div id="accountMgrScreen" class="account-mgr-screen">
+        <button class="btn-back" onclick="closeAccountManager()"><i class="fa-solid fa-arrow-left"></i> Quay lại Dashboard</button>
+        <h2 style="font-size: 16px; color: #f8fafc; margin-bottom: 16px;"><i class="fa-solid fa-users-gear" style="color: var(--primary);"></i> QUẢN LÝ TÀI KHOẢN ADMIN</h2>
+        <div style="background: transparent; padding: 16px; border-radius: 14px; border: 1px solid var(--card-border); margin-bottom: 16px;">
+            <div style="font-size: 13px; font-weight: 700; margin-bottom: 10px; color: var(--primary);">+ Tạo Tài Khoản Mới</div>
+            <input type="text" id="newAccUser" placeholder="Tên đăng nhập" style="margin-bottom:10px;">
+            <input type="password" id="newAccPass" placeholder="Mật khẩu bí mật" style="margin-bottom:10px;">
+            <select id="newAccRole" style="margin-bottom:16px;">
+                <option value="admin">Admin / Nhân viên</option>
+                <option value="superadmin">Super Admin</option>
+            </select>
+            <button type="button" class="btn-act btn-submit" style="width:100%;" onclick="createNewAccount()">TẠO TÀI KHOẢN</button>
+        </div>
+        <div style="font-size: 13px; font-weight: 700; margin-bottom: 8px; color: var(--text-muted);">Danh Sách Tài Khoản:</div>
+        <div id="userListContainer"></div>
+    </div>
+
+    <!-- FORM HỒ SƠ CHÍNH -->
+    <div id="formScreen" class="form-screen">
+        <button class="btn-back" onclick="showDashboard()"><i class="fa-solid fa-arrow-left"></i> Quay lại Dashboard</button>
+        <h2 id="formTitle" style="font-size: 16px; text-align: center; margin-bottom: 20px; color: #f8fafc; font-weight: 800;">HỒ SƠ KHÁCH HÀNG</h2>
+        
+        <form id="telegramForm" novalidate>
+
+            <!-- THÔNG TIN CỬA HÀNG & HỆ THỐNG -->
+            <div id="store_info_section">
+                <div class="form-section-title">THÔNG TIN CỬA HÀNG & HỆ THỐNG</div>
+                <div class="grid">
+                    
+                    <div class="full-width" id="wrapper_vtd_type" style="display: none;">
+                        <label style="color: var(--primary);">Hình thức Vay Tiêu Dùng:</label>
+                        <select id="vtd_type" onchange="toggleVtdType()">
+                            <option value="" disabled selected>-- Chọn hình thức --</option>
+                            <option value="icloud">Vay tài lộc iCloud (Cần Máy chủ, CTV & Nhân viên)</option>
+                            <option value="store">Vay thông qua cửa hàng (Cần Địa chỉ & SĐT)</option>
+                        </select>
+                    </div>
+
+                    <div class="full-width group-store">
+                        <label>Tên cửa hàng:</label>
+                        <input type="text" id="store_name" class="store-field" placeholder="Tên cửa hàng">
+                    </div>
+                    <div class="group-store">
+                        <label>Số điện thoại cửa hàng:</label>
+                        <input type="tel" id="store_phone" class="store-field phone-input" placeholder="09x... (10 số)">
+                        <div class="error-msg" id="error-store_phone">⚠️ SĐT phải bắt đầu bằng số 0 và đúng 10 số.</div>
+                    </div>
+                    <div class="group-store">
+                        <label>Địa chỉ cửa hàng:</label>
+                        <input type="text" id="store_address" class="store-field" placeholder="Chi tiết địa chỉ">
+                    </div>
+
+                    <!-- Nhóm iCloud (ẩn) -->
+                    <div class="full-width group-icloud" style="display: none;">
+                        <label>Máy chủ (Không tự điền):</label>
+                        <input type="text" id="server" class="icloud-field" placeholder="Máy chủ">
+                    </div>
+                    <div class="full-width group-icloud" style="display: none;">
+                        <label>Cộng tác viên (Không tự điền):</label>
+                        <input type="text" id="ctv" class="icloud-field text-only-input" placeholder="Tên CTV (Chỉ điền chữ)">
+                    </div>
+                    <div class="full-width group-icloud" style="display: none;">
+                        <label>Nhân viên cài (Không tự điền):</label>
+                        <input type="text" id="install_staff" class="icloud-field text-only-input" placeholder="Tên Nhân viên cài (Chỉ điền chữ)">
+                    </div>
+                </div>
+            </div>
+
+            <!-- THÔNG TIN KHÁCH HÀNG -->
+            <div class="form-section-title">THÔNG TIN KHÁCH HÀNG</div>
+            <div class="grid">
+                <div class="full-width"><label>Họ và tên khách:</label><input type="text" id="fullname" class="req-field" placeholder="Họ và tên khách hàng"></div>
+                <div class="full-width"><label>Địa chỉ hiện tại:</label><input type="text" id="address" class="req-field" placeholder="Địa chỉ chi tiết"></div>
+                
+                <div>
+                    <label>Số điện thoại:</label>
+                    <input type="tel" id="phone" class="req-field phone-input" placeholder="09x... (10 số)">
+                    <div class="error-msg" id="error-phone">⚠️ SĐT phải bắt đầu bằng số 0 và đúng 10 số.</div>
+                </div>
+                <div>
+                    <label>Số Zalo:</label>
+                    <input type="tel" id="zalo_phone" class="req-field phone-input" placeholder="09x... (10 số)">
+                    <div class="error-msg" id="error-zalo_phone">⚠️ SĐT phải bắt đầu bằng số 0 và đúng 10 số.</div>
+                </div>
+
+                <div class="full-width"><label>Link Facebook:</label><input type="url" id="fb_kh" class="req-field" placeholder="https://www.facebook.com/..."></div>
+                
+                <div class="full-width"><label>Nghề nghiệp:</label><input type="text" id="job" class="req-field" placeholder="Công việc hiện tại"></div>
+                <div class="full-width"><label>Nơi làm việc:</label><input type="text" id="workplace" class="req-field" placeholder="Tên công ty / Cơ sở làm việc"></div>
+                <div class="full-width">
+                    <label>Thu nhập/tháng (VNĐ):</label>
+                    <input type="text" id="income" class="req-field money-input" placeholder="Ví dụ: 10.000.000">
+                </div>
+            </div>
+
+            <!-- THÔNG TIN NGƯỜI THAM CHIẾU -->
+            <div class="form-section-title">THÔNG TIN NGƯỜI THAM CHIẾU</div>
+            <div class="grid">
+                <div class="full-width" style="color: var(--primary); font-weight: 800; font-size: 13px;">👨‍👩‍👧 NGƯỜI THAM CHIẾU 1:</div>
+                <div class="full-width"><label>Họ tên:</label><input type="text" id="ref1_name" class="req-field" placeholder="Họ tên người tham chiếu 1"></div>
+                <div><label>Quan hệ:</label><input type="text" id="ref1_rel" class="req-field" placeholder="Bố, mẹ, anh, chị..."></div>
+                <div>
+                    <label>SĐT:</label>
+                    <input type="tel" id="ref1_phone" class="req-field phone-input" placeholder="09x... (10 số)">
+                    <div class="error-msg" id="error-ref1_phone">⚠️ SĐT không hợp lệ.</div>
+                </div>
+
+                <div class="full-width" style="color: var(--primary); font-weight: 800; font-size: 13px; margin-top: 10px;">👨‍👩‍👧 NGƯỜI THAM CHIẾU 2:</div>
+                <div class="full-width"><label>Họ tên:</label><input type="text" id="ref2_name" class="req-field" placeholder="Họ tên người tham chiếu 2"></div>
+                <div><label>Quan hệ:</label><input type="text" id="ref2_rel" class="req-field" placeholder="Bạn bè, đồng nghiệp..."></div>
+                <div>
+                    <label>SĐT:</label>
+                    <input type="tel" id="ref2_phone" class="req-field phone-input" placeholder="09x... (10 số)">
+                    <div class="error-msg" id="error-ref2_phone">⚠️ SĐT không hợp lệ.</div>
+                </div>
+            </div>
+
+            <!-- THÔNG TIN THIẾT BỊ & KHOẢN VAY -->
+            <div class="form-section-title">THÔNG TIN THIẾT BỊ & KHOẢN VAY</div>
+            <div class="grid">
+                <div>
+                    <label>Dòng máy:</label>
+                    <select id="device_type" class="req-field" onchange="updateStorageOptions()">
+                        <option value="" disabled selected>-- Chọn dòng máy --</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Màu sắc:</label>
+                    <input type="text" id="device_color" class="req-field" placeholder="Ví dụ: Titan, Đen...">
+                </div>
+                <div>
+                    <label>Bộ nhớ:</label>
+                    <select id="device_storage" class="req-field">
+                        <option value="" disabled selected>-- Chọn dung lượng --</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>IMEI:</label>
+                    <input type="tel" id="imei" class="req-field imei-input" placeholder="Nhập đúng 15 số IMEI">
+                    <div class="error-msg" id="error-imei">⚠️ IMEI phải chứa đúng 15 chữ số.</div>
+                </div>
+
+                <div id="wrapper_device_value" style="display: none;" class="full-width">
+                    <label>Giá trị máy mua (VNĐ):</label>
+                    <input type="text" id="device_value" class="installment-field money-input" placeholder="Ví dụ: 25.000.000" oninput="calculateLoanAmount()">
+                </div>
+                
+                <div id="wrapper_prepaid_amount" style="display: none;" class="full-width">
+                    <label>Số tiền trả trước (VNĐ):</label>
+                    <input type="text" id="prepaid_amount" class="installment-field money-input" placeholder="Ví dụ: 10.000.000" oninput="calculateLoanAmount()">
+                </div>
+                
+                <div>
+                    <label>Số tiền cần hỗ trợ:</label>
+                    <select id="loan_amount_select" class="req-field" onchange="calculateMonthlyPayment()">
+                        <option value="" disabled selected>-- Chọn số tiền --</option>
+                    </select>
+                    <input type="text" id="loan_amount_input" readonly placeholder="Số tiền vay (Tự tính)" style="display: none; background: #171b25; color: var(--primary); font-weight: bold;">
+                </div>
+
+                <div>
+                    <label>Kỳ hạn trả góp:</label>
+                    <select id="loan_term" class="req-field" onchange="calculateMonthlyPayment()">
+                        <option value="" disabled selected>-- Chọn thời gian --</option>
+                        <option value="1">1 tháng</option>
+                        <option value="2">2 tháng</option>
+                        <option value="3">3 tháng</option>
+                        <option value="4">4 tháng</option>
+                        <option value="5">5 tháng</option>
+                        <option value="6">6 tháng</option>
+                        <option value="7">7 tháng</option>
+                        <option value="8">8 tháng</option>
+                        <option value="9">9 tháng</option>
+                    </select>
+                </div>
+
+                <div class="full-width">
+                    <label style="color: var(--success); font-weight: 800; font-size: 13px; margin-bottom: 8px;">MỨC ĐÓNG HÀNG THÁNG:</label>
+                    <input type="text" id="monthly_payment" class="highlight-monthly-box" readonly placeholder="--- 0 VNĐ ---">
+                </div>
+            </div>
+
+            <!-- HÌNH ẢNH HỒ SƠ -->
+            <div class="form-section-title">HÌNH ẢNH HỒ SƠ</div>
+            
+            <label>1. Ảnh CCCD Mặt Trước <span style="color:#f87171">*</span></label>
+            <div class="img-input-group" id="group-cccd_front" tabindex="0">
+                <div class="paste-hint admin-only" style="font-size:11px; color:var(--text-muted); margin-bottom:8px;">📋 Click & <b>Ctrl + V</b> để dán ảnh (Máy tính)</div>
+                <img id="preview-cccd_front" class="preview-img" alt="CCCD Mặt Trước">
+                
+                <input type="file" id="cam-cccd_front" accept="image/*" capture="environment" style="display:none;" onchange="handleNativeCapture('cccd_front', this)">
+                <input type="file" id="file-cccd_front" accept="image/*" style="display:none;" onchange="handleNativeCapture('cccd_front', this)">
+
+                <div class="action-btns">
+                    <button type="button" class="btn-act btn-cam" id="btn-cam-cccd_front" onclick="triggerCamera('cam-cccd_front')">
+                        <i class="fa-solid fa-camera"></i> <span id="label-cccd_front">Mở Camera Điện Thoại</span>
+                    </button>
+                    <button type="button" class="btn-act btn-file" onclick="document.getElementById('file-cccd_front').click()">
+                        <i class="fa-solid fa-folder-open"></i> Tải ảnh từ thư viện
+                    </button>
+                </div>
+            </div>
+
+            <label>2. Ảnh CCCD Mặt Sau <span style="color:#f87171">*</span></label>
+            <div class="img-input-group" id="group-cccd_back" tabindex="0">
+                <div class="paste-hint admin-only" style="font-size:11px; color:var(--text-muted); margin-bottom:8px;">📋 Click & <b>Ctrl + V</b> để dán ảnh (Máy tính)</div>
+                <img id="preview-cccd_back" class="preview-img" alt="CCCD Mặt Sau">
+                
+                <input type="file" id="cam-cccd_back" accept="image/*" capture="environment" style="display:none;" onchange="handleNativeCapture('cccd_back', this)">
+                <input type="file" id="file-cccd_back" accept="image/*" style="display:none;" onchange="handleNativeCapture('cccd_back', this)">
+
+                <div class="action-btns">
+                    <button type="button" class="btn-act btn-cam" id="btn-cam-cccd_back" onclick="triggerCamera('cam-cccd_back')">
+                        <i class="fa-solid fa-camera"></i> <span id="label-cccd_back">Mở Camera Điện Thoại</span>
+                    </button>
+                    <button type="button" class="btn-act btn-file" onclick="document.getElementById('file-cccd_back').click()">
+                        <i class="fa-solid fa-folder-open"></i> Tải ảnh từ thư viện
+                    </button>
+                </div>
+            </div>
+
+            <label>3. Ảnh Chân Dung <span style="color:#f87171">*</span></label>
+            <div class="img-input-group" id="group-portrait" tabindex="0">
+                <div class="paste-hint admin-only" style="font-size:11px; color:var(--text-muted); margin-bottom:8px;">📋 Click & <b>Ctrl + V</b> để dán ảnh (Máy tính)</div>
+                <img id="preview-portrait" class="preview-img" alt="Ảnh Chân Dung">
+                
+                <input type="file" id="cam-portrait" accept="image/*" capture="user" style="display:none;" onchange="handleNativeCapture('portrait', this)">
+                <input type="file" id="file-portrait" accept="image/*" style="display:none;" onchange="handleNativeCapture('portrait', this)">
+
+                <div class="action-btns">
+                    <button type="button" class="btn-act btn-cam" id="btn-cam-portrait" onclick="triggerCamera('cam-portrait')">
+                        <i class="fa-solid fa-circle-user"></i> <span id="label-portrait">Mở Cam Trước Selfie</span>
+                    </button>
+                    <button type="button" class="btn-act btn-file" onclick="document.getElementById('file-portrait').click()">
+                        <i class="fa-solid fa-folder-open"></i> Tải ảnh từ thư viện
+                    </button>
+                </div>
+            </div>
+
+            <!-- MỤC ĐIỀU KHOẢN -->
+            <div class="terms-container">
+                <label class="term-item">
+                    <input type="checkbox" id="term1" onchange="toggleSubmitButton()">
+                    <span class="term-text">Tôi đã hiểu và đồng ý với hợp đồng trả góp</span>
+                </label>
+                <label class="term-item">
+                    <input type="checkbox" id="term2" onchange="toggleSubmitButton()">
+                    <span class="term-text term-warning">Chú ý: Quý khách vui lòng kiểm tra kỹ thông tin hợp đồng, nếu có sai lệch thông tin quý khách vui lòng làm lại hồ sơ như đã thỏa thuận ban đầu!</span>
+                </label>
+            </div>
+
+            <button type="submit" id="submitBtn" disabled><i class="fa-solid fa-paper-plane"></i> GỬI HỒ SƠ VÀ CHỜ DUYỆT</button>
+        </form>
+        <div id="status"></div>
+    </div>
+
+</div>
+
+<script>
+    let currentCategory = '';
+    let currentAccount = null;
+    const imagesData = { cccd_front: null, cccd_back: null, portrait: null };
+
+    const deviceData = {
+"iPhone 18 Pro Max": ["256GB", "512GB", "1TB", "2TB"],
+        "iPhone 18 Pro": ["256GB", "512GB", "1TB", "2TB"],
+        "iPhone 18 Plus": ["128GB", "256GB", "512GB"],
+        "iPhone 18": ["128GB", "256GB", "512GB"],
+        "iPhone 17 Pro Max": ["256GB", "512GB", "1TB", "2TB"],
+        "iPhone 17 Pro": ["256GB", "512GB", "1TB", "2TB"],
+        "iPhone 17 Plus": ["128GB", "256GB", "512GB"],
+        "iPhone 17": ["128GB", "256GB", "512GB"],
+        "iPhone 16 Pro Max": ["256GB", "512GB", "1TB", "2TB"],
+        "iPhone 16 Pro": ["128GB", "256GB", "512GB", "1TB", "2TB"],
+        "iPhone 16 Plus": ["128GB", "256GB", "512GB"],
+        "iPhone 16": ["128GB", "256GB", "512GB"],
+        "iPhone 15 Pro Max": ["256GB", "512GB", "1TB"],
+        "iPhone 15 Pro": ["128GB", "256GB", "512GB", "1TB"],
+        "iPhone 15 Plus": ["128GB", "256GB", "512GB"],
+        "iPhone 15": ["128GB", "256GB", "512GB"],
+        "iPhone 14 Pro Max": ["128GB", "256GB", "512GB", "1TB"],
+        "iPhone 14 Pro": ["128GB", "256GB", "512GB", "1TB"],
+        "iPhone 14 Plus": ["128GB", "256GB", "512GB"],
+        "iPhone 14": ["128GB", "256GB", "512GB"],
+        "iPhone 13 Pro Max": ["128GB", "256GB", "512GB", "1TB"],
+        "iPhone 13 Pro": ["128GB", "256GB", "512GB", "1TB"],
+        "iPhone 13": ["128GB", "256GB", "512GB"],
+        "iPhone 13 mini": ["128GB", "256GB", "512GB"],
+        "iPhone 12 Pro Max": ["128GB", "256GB", "512GB"],
+        "iPhone 12 Pro": ["128GB", "256GB", "512GB"],
+        "iPhone 12": ["64GB", "128GB", "256GB"],
+        "iPhone 12 mini": ["64GB", "128GB", "256GB"],
+        "iPhone 11 Pro Max": ["64GB", "256GB", "512GB"],
+        "iPhone 11 Pro": ["64GB", "256GB", "512GB"],
+        "iPhone 11": ["64GB", "128GB", "256GB"],
+    };
+
+    function initDeviceDropdowns() {
+        const typeSelect = document.getElementById('device_type');
+        typeSelect.innerHTML = '<option value="" disabled selected>-- Chọn dòng máy --</option>';
+        for (let device in deviceData) {
+            const opt = document.createElement('option');
+            opt.value = device;
+            opt.textContent = device;
+            typeSelect.appendChild(opt);
+        }
+    }
+
+    function updateStorageOptions() {
+        const typeSelect = document.getElementById('device_type');
+        const storageSelect = document.getElementById('device_storage');
+        const selectedDevice = typeSelect.value;
+        storageSelect.innerHTML = '<option value="" disabled selected>-- Chọn dung lượng --</option>';
+        if (selectedDevice && deviceData[selectedDevice]) {
+            deviceData[selectedDevice].forEach(storage => {
+                const opt = document.createElement('option');
+                opt.value = storage;
+                opt.textContent = storage;
+                storageSelect.appendChild(opt);
+            });
+        }
+    }
+
+    function encodeSecret(str) { return btoa(str.split('').map((c, i) => String.fromCharCode(c.charCodeAt(0) ^ (i % 5 + 1))).join('')); }
+    function decodeSecret(str) { try { return atob(str).split('').map((c, i) => String.fromCharCode(c.charCodeAt(0) ^ (i % 5 + 1))).join(''); } catch(e) { return ''; } }
+
+    function toggleFaq(el) {
+        const ans = el.querySelector('.faq-answer');
+        const icon = el.querySelector('i');
+        if (ans.style.display === 'block') {
+            ans.style.display = 'none';
+            icon.className = 'fa-solid fa-chevron-down';
+        } else {
+            ans.style.display = 'block';
+            icon.className = 'fa-solid fa-chevron-up';
+        }
+    }
+
+    function formatCurrencyWithDots(num) {
+        return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    }
+
+    function updateQuickCalc() {
+        const amtEl = document.getElementById('calcAmountRange');
+        const termEl = document.getElementById('calcTermRange');
+
+        if (!amtEl || !termEl) return;
+
+        const amt = parseInt(amtEl.value) || 5000000;
+        const term = parseInt(termEl.value) || 3;
+        
+        document.getElementById('calcAmountLabel').innerText = formatCurrencyWithDots(amt) + ' VNĐ';
+        document.getElementById('calcTermLabel').innerText = term + ' Tháng';
+
+        const totalRepay = amt + (amt * 0.075 * term);
+        const monthly = totalRepay / term;
+        document.getElementById('calcMonthlyResult').innerText = formatCurrencyWithDots(Math.round(monthly)) + ' VNĐ';
+    }
+
+    function bindCalcEvents() {
+        const amtRange = document.getElementById('calcAmountRange');
+        const termRange = document.getElementById('calcTermRange');
+
+        if(amtRange && termRange) {
+            ['input', 'change'].forEach(evt => {
+                amtRange.addEventListener(evt, updateQuickCalc);
+                termRange.addEventListener(evt, updateQuickCalc);
+            });
+        }
+    }
+
+    function toggleSubmitButton() {
+        const term1 = document.getElementById('term1').checked;
+        const term2 = document.getElementById('term2').checked;
+        const btn = document.getElementById('submitBtn');
+        btn.disabled = !(term1 && term2);
+    }
+
+    document.addEventListener('keydown', function(e) {
+        if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
+            e.preventDefault();
+            openLoginModal();
+        }
+    });
+
+    let clickCount = 0;
+    let clickTimer = null;
+    document.getElementById('secretTriggerTitle').addEventListener('click', function() {
+        clickCount++;
+        clearTimeout(clickTimer);
+        if (clickCount >= 5) {
+            clickCount = 0;
+            openLoginModal();
+        } else {
+            clickTimer = setTimeout(() => { clickCount = 0; }, 1500);
+        }
+    });
+
+    function getSystemAccounts() {
+        const defaultAccounts = [{ username: 'admin', passEnc: encodeSecret('Kothenoidc1'), role: 'superadmin' }];
+        const saved = localStorage.getItem('sys_accounts');
+        return saved ? JSON.parse(saved) : defaultAccounts;
+    }
+
+    function saveSystemAccounts(accs) { localStorage.setItem('sys_accounts', JSON.stringify(accs)); }
+
+    function openLoginModal() {
+        document.getElementById('adminUser').value = '';
+        document.getElementById('adminPassword').value = '';
+        document.getElementById('passwordModal').style.display = 'flex';
+    }
+
+    function closeLoginModal() { document.getElementById('passwordModal').style.display = 'none'; }
+
+    function verifyAdminLogin() {
+        const u = document.getElementById('adminUser').value.trim();
+        const p = document.getElementById('adminPassword').value.trim();
+        if(!u || !p) { alert('Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu!'); return; }
+
+        const accs = getSystemAccounts();
+        const found = accs.find(a => a.username === u && decodeSecret(a.passEnc) === p);
+
+        if (found) {
+            currentAccount = { username: found.username, role: found.role };
+            closeLoginModal();
+            applyRolePermissions();
+            alert(`✅ Đăng nhập Admin thành công! Xin chào ${found.username}`);
+        } else {
+            alert('❌ Tên đăng nhập hoặc mật khẩu không chính xác!');
+        }
+    }
+
+    function logoutAdmin() {
+        currentAccount = null;
+        closeAccountManager();
+        applyRolePermissions();
+    }
+
+    function applyRolePermissions() {
+        const userLabel = document.getElementById('currentUserLabel');
+        const roleDesc = document.getElementById('currentRoleDesc');
+        const logoutBtn = document.getElementById('btnLogoutBtn');
+        const manageBtn = document.getElementById('btnManageAcc');
+        const avatar = document.getElementById('userAvatar');
+        const adminElements = document.querySelectorAll('.admin-only');
+        const reqFields = document.querySelectorAll('.req-field');
+
+        if (currentAccount) {
+            userLabel.innerText = currentAccount.username;
+            roleDesc.innerText = currentAccount.role === 'superadmin' ? 'Super Admin' : 'Admin';
+            avatar.innerText = currentAccount.username.charAt(0).toUpperCase();
+
+            logoutBtn.style.display = 'inline-flex';
+            manageBtn.style.display = (currentAccount.role === 'superadmin') ? 'inline-flex' : 'none';
+
+            adminElements.forEach(el => el.style.display = 'block');
+            reqFields.forEach(el => el.removeAttribute('required'));
+        } else {
+            userLabel.innerText = 'Khách Hàng';
+            roleDesc.innerText = 'Quyền đăng ký công khai';
+            avatar.innerHTML = '<i class="fa-solid fa-user"></i>';
+
+            logoutBtn.style.display = 'none';
+            manageBtn.style.display = 'none';
+
+            adminElements.forEach(el => el.style.display = 'none');
+            reqFields.forEach(el => el.setAttribute('required', 'required'));
+            
+            document.querySelectorAll('.icloud-field').forEach(el => el.removeAttribute('required'));
+            if(currentCategory === 'Vay Tiêu Dùng') {
+                document.querySelectorAll('.store-field').forEach(el => el.removeAttribute('required'));
+            }
+        }
+    }
+
+    function openAccountManager() {
+        if (!currentAccount || currentAccount.role !== 'superadmin') return;
+        document.getElementById('dashboardScreen').style.display = 'none';
+        document.getElementById('formScreen').style.display = 'none';
+        document.getElementById('accountMgrScreen').style.display = 'block';
+        renderUserList();
+    }
+
+    function closeAccountManager() {
+        document.getElementById('accountMgrScreen').style.display = 'none';
+        document.getElementById('dashboardScreen').style.display = 'block';
+    }
+
+    function renderUserList() {
+        const accs = getSystemAccounts();
+        const container = document.getElementById('userListContainer');
+        container.innerHTML = '';
+        accs.forEach((acc, index) => {
+            const item = document.createElement('div');
+            item.className = 'user-list-item';
+            item.innerHTML = `
+                <div><strong style="color:#f8fafc;">${acc.username}</strong> <span style="color:var(--primary);">(${acc.role.toUpperCase()})</span></div>
+                <div>${acc.role !== 'superadmin' ? `<button class="btn-act btn-logout" style="padding:4px 8px;" onclick="deleteAccount(${index})">Xóa</button>` : '<i>Gốc</i>'}</div>
+            `;
+            container.appendChild(item);
+        });
+    }
+
+    function createNewAccount() {
+        const u = document.getElementById('newAccUser').value.trim();
+        const p = document.getElementById('newAccPass').value.trim();
+        const r = document.getElementById('newAccRole').value;
+        if (!u || !p) return;
+        const accs = getSystemAccounts();
+        if (accs.some(a => a.username === u)) { alert('Tài khoản đã tồn tại!'); return; }
+        accs.push({ username: u, passEnc: encodeSecret(p), role: r });
+        saveSystemAccounts(accs);
+        renderUserList();
+        alert('Tạo tài khoản thành công!');
+    }
+
+    function deleteAccount(index) {
+        if (!confirm('Xóa tài khoản này?')) return;
+        const accs = getSystemAccounts();
+        accs.splice(index, 1);
+        saveSystemAccounts(accs);
+        renderUserList();
+    }
+
+    function initLoanOptions() {
+        const select = document.getElementById('loan_amount_select');
+        select.innerHTML = '<option value="" disabled selected>-- Chọn số tiền --</option>';
+        for (let amount = 2000000; amount <= 20000000; amount += 500000) {
+            const opt = document.createElement('option');
+            opt.value = amount;
+            const labelText = (amount / 1000000).toFixed(1).replace('.0', '') + 'tr';
+            opt.setAttribute('data-label', labelText);
+            opt.textContent = formatCurrencyWithDots(amount) + ' VNĐ';
+            select.appendChild(opt);
+        }
+    }
+
+    function toggleVtdType() {
+        const type = document.getElementById('vtd_type').value;
+        const stores = document.querySelectorAll('.group-store');
+        const iclouds = document.querySelectorAll('.group-icloud');
+        const storeFields = document.querySelectorAll('.store-field');
+        const icloudFields = document.querySelectorAll('.icloud-field');
+
+        if (type === 'icloud') {
+            stores.forEach(el => el.style.display = 'none');
+            iclouds.forEach(el => el.style.display = 'block');
+            
+            storeFields.forEach(el => { el.classList.remove('req-field'); el.value = ''; });
+            icloudFields.forEach(el => el.classList.add('req-field'));
+        } else if (type === 'store') {
+            iclouds.forEach(el => el.style.display = 'none');
+            stores.forEach(el => el.style.display = 'block');
+            
+            icloudFields.forEach(el => { el.classList.remove('req-field'); el.value = ''; });
+            storeFields.forEach(el => el.classList.add('req-field'));
+        }
+        
+        applyRolePermissions();
+    }
+
+    function openForm(categoryName) {
+        currentCategory = categoryName;
+        document.getElementById('formTitle').innerText = `HỒ SƠ: ${categoryName.toUpperCase()}`;
+        
+        const wrapperDV = document.getElementById('wrapper_device_value');
+        const wrapperPA = document.getElementById('wrapper_prepaid_amount');
+        const instFields = document.querySelectorAll('.installment-field');
+        
+        const loanSelect = document.getElementById('loan_amount_select');
+        const loanInput = document.getElementById('loan_amount_input');
+        
+        const wrapperVtdType = document.getElementById('wrapper_vtd_type');
+        const vtdTypeSelect = document.getElementById('vtd_type');
+
+        document.getElementById('store_info_section').style.display = 'block';
+
+        if (categoryName === 'Vay Tiêu Dùng') {
+            wrapperDV.style.display = 'none';
+            wrapperPA.style.display = 'none';
+            instFields.forEach(el => { el.classList.remove('req-field'); el.value = ''; });
+
+            loanSelect.style.display = 'block';
+            loanSelect.classList.add('req-field');
+            loanInput.style.display = 'none';
+            loanInput.classList.remove('req-field');
+            
+            wrapperVtdType.style.display = 'block';
+            vtdTypeSelect.classList.add('req-field');
+            vtdTypeSelect.value = '';
+            
+            document.querySelectorAll('.group-store').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('.group-icloud').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('.store-field, .icloud-field').forEach(el => {
+                el.classList.remove('req-field');
+                el.value = '';
+            });
+            
+        } else {
+            wrapperDV.style.display = 'block';
+            wrapperPA.style.display = 'block';
+            instFields.forEach(el => { el.classList.add('req-field'); });
+
+            loanSelect.style.display = 'none';
+            loanSelect.classList.remove('req-field');
+            loanSelect.value = '';
+            loanInput.style.display = 'block';
+            loanInput.classList.add('req-field');
+            
+            wrapperVtdType.style.display = 'none';
+            vtdTypeSelect.classList.remove('req-field');
+            
+            document.querySelectorAll('.group-store').forEach(el => el.style.display = 'block');
+            document.querySelectorAll('.group-icloud').forEach(el => el.style.display = 'none');
+            
+            document.querySelectorAll('.store-field').forEach(el => el.classList.add('req-field'));
+            document.querySelectorAll('.icloud-field').forEach(el => {
+                el.classList.remove('req-field');
+                el.value = '';
+            });
+        }
+
+        loanInput.value = '';
+        loanInput.setAttribute('data-value', '0');
+        document.getElementById('monthly_payment').value = '';
+
+        applyRolePermissions();
+        document.getElementById('dashboardScreen').style.display = 'none';
+        document.getElementById('formScreen').style.display = 'block';
+    }
+
+    function showDashboard() {
+        document.getElementById('formScreen').style.display = 'none';
+        document.getElementById('dashboardScreen').style.display = 'block';
+    }
+
+    document.querySelectorAll('.money-input').forEach(input => {
+        input.addEventListener('input', function() {
+            let val = this.value.replace(/\D/g, '');
+            if(val) {
+                this.value = formatCurrencyWithDots(parseInt(val, 10));
+            } else {
+                this.value = '';
+            }
+        });
+    });
+
+    function calculateLoanAmount() {
+        if (currentCategory !== 'Trả Góp Máy') return;
+        const dvInput = document.getElementById('device_value');
+        const paInput = document.getElementById('prepaid_amount');
+        
+        let dvStr = dvInput.value.replace(/\D/g, '');
+        let paStr = paInput.value.replace(/\D/g, '');
+
+        const dv = parseInt(dvStr) || 0;
+        const pa = parseInt(paStr) || 0;
+        
+        const loan = Math.max(0, dv - pa);
+        
+        const loanInput = document.getElementById('loan_amount_input');
+        if (dv > 0) {
+            loanInput.value = formatCurrencyWithDots(loan) + ' VNĐ';
+            loanInput.setAttribute('data-value', loan);
+        } else {
+            loanInput.value = '';
+            loanInput.setAttribute('data-value', '0');
+        }
+        
+        calculateMonthlyPayment();
+    }
+
+    function calculateMonthlyPayment() {
+        let amount = 0;
+        
+        if (currentCategory === 'Trả Góp Máy') {
+            amount = parseInt(document.getElementById('loan_amount_input').getAttribute('data-value')) || 0;
+        } else {
+            amount = parseFloat(document.getElementById('loan_amount_select').value) || 0;
+        }
+
+        const months = parseInt(document.getElementById('loan_term').value);
+        const monthlyInput = document.getElementById('monthly_payment');
+
+        if (amount > 0 && months) {
+            const monthlyPayment = (amount + (amount * 0.075 * months)) / months;
+            monthlyInput.value = formatCurrencyWithDots(Math.round(monthlyPayment)) + ' VNĐ';
+        } else { 
+            monthlyInput.value = ''; 
+        }
+    }
+
+    document.querySelectorAll('.text-only-input').forEach(input => {
+        input.addEventListener('input', function() {
+            this.value = this.value.replace(/[0-9!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/g, '');
+        });
+    });
+
+    function validatePhoneInput(inputEl) {
+        if (inputEl.offsetParent === null) return true;
+
+        const val = inputEl.value.trim();
+        const errEl = document.getElementById(`error-${inputEl.id}`);
+        const phoneRegex = /^0\d{9}$/;
+
+        if (currentAccount && val === '') {
+            inputEl.classList.remove('input-error');
+            if (errEl) errEl.style.display = 'none';
+            return true;
+        }
+
+        if (!phoneRegex.test(val)) {
+            inputEl.classList.add('input-error');
+            if (errEl) errEl.style.display = 'block';
+            return false;
+        } else {
+            inputEl.classList.remove('input-error');
+            if (errEl) errEl.style.display = 'none';
+            return true;
+        }
+    }
+
+    document.querySelectorAll('.phone-input').forEach(input => {
+        input.addEventListener('input', function() {
+            this.value = this.value.replace(/[^0-9]/g, '');
+            validatePhoneInput(this);
+        });
+        input.addEventListener('blur', function() {
+            validatePhoneInput(this);
+        });
+    });
+
+    function validateImeiInput(inputEl) {
+        if (inputEl.offsetParent === null) return true;
+
+        const val = inputEl.value.trim();
+        const errEl = document.getElementById(`error-${inputEl.id}`);
+        const imeiRegex = /^\d{15}$/;
+
+        if (currentAccount && val === '') {
+            inputEl.classList.remove('input-error');
+            if (errEl) errEl.style.display = 'none';
+            return true;
+        }
+
+        if (!imeiRegex.test(val)) {
+            inputEl.classList.add('input-error');
+            if (errEl) errEl.style.display = 'block';
+            return false;
+        } else {
+            inputEl.classList.remove('input-error');
+            if (errEl) errEl.style.display = 'none';
+            return true;
+        }
+    }
+
+    document.querySelectorAll('.imei-input').forEach(input => {
+        input.addEventListener('input', function() {
+            this.value = this.value.replace(/[^0-9]/g, '');
+            validateImeiInput(this);
+        });
+        input.addEventListener('blur', function() {
+            validateImeiInput(this);
+        });
+    });
+
+    function triggerCamera(inputId) {
+        document.getElementById(inputId).click();
+    }
+
+    function handleNativeCapture(type, inputEl) {
+        const file = inputEl.files[0];
+        if (file) {
+            imagesData[type] = file;
+            const preview = document.getElementById(`preview-${type}`);
+            preview.src = URL.createObjectURL(file);
+            preview.style.display = 'block';
+
+            const labelSpan = document.getElementById(`label-${type}`);
+            if (labelSpan) labelSpan.innerText = '🔄 Đổi ảnh khác';
+        }
+    }
+
+    ['cccd_front', 'cccd_back', 'portrait'].forEach(type => {
+        document.getElementById(`group-${type}`).addEventListener('paste', function(e) {
+            if (!currentAccount) return;
+            const items = (e.clipboardData || e.originalEvent.clipboardData).items;
+            for (let item of items) {
+                if (item.type.indexOf('image') !== -1) {
+                    const blob = item.getAsFile();
+                    imagesData[type] = blob;
+                    const preview = document.getElementById(`preview-${type}`);
+                    preview.src = URL.createObjectURL(blob);
+                    preview.style.display = 'block';
+                    break;
+                }
+            }
+        });
+    });
+
+    document.getElementById('telegramForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const statusDiv = document.getElementById('status');
+        
+        let isPhoneValid = true;
+        let firstErrInput = null;
+
+        document.querySelectorAll('.phone-input').forEach(input => {
+            if (input.offsetParent !== null) {
+                const isValid = validatePhoneInput(input);
+                if (!isValid && !firstErrInput) {
+                    isPhoneValid = false;
+                    firstErrInput = input;
+                }
+            }
+        });
+
+        let isImeiValid = true;
+        document.querySelectorAll('.imei-input').forEach(input => {
+            if (input.offsetParent !== null) {
+                const isValid = validateImeiInput(input);
+                if (!isValid && !firstErrInput) {
+                    isImeiValid = false;
+                    firstErrInput = input;
+                }
+            }
+        });
+
+        if (!isPhoneValid || !isImeiValid) {
+            alert('❌ Vui lòng kiểm tra lại các thông tin bị lỗi viền đỏ (Số điện thoại / IMEI)!');
+            statusDiv.style.color = '#f87171';
+            statusDiv.innerText = '❌ Vui lòng kiểm tra lại thông tin bị đỏ (SĐT / IMEI)!';
+            if (firstErrInput) firstErrInput.focus();
+            return;
+        }
+
+        if (!currentAccount) {
+            const reqFields = document.querySelectorAll('.req-field');
+            for (let el of reqFields) {
+                if (el.tagName === 'SPAN') continue; 
+                if (el.offsetParent !== null) {
+                    const val = el.value || '';
+                    if (!val.trim()) {
+                        let fieldName = el.previousElementSibling ? el.previousElementSibling.innerText.replace('*','').trim() : "thông tin";
+                        if (!el.previousElementSibling && el.parentElement.querySelector('label')) {
+                            fieldName = el.parentElement.querySelector('label').innerText.replace('*','').trim();
+                        }
+                        alert(`❌ Cảnh báo: Vui lòng điền ĐẦY ĐỦ các thông tin bắt buộc (${fieldName})!`);
+                        statusDiv.style.color = '#f87171';
+                        statusDiv.innerText = '❌ Vui lòng điền đầy đủ thông tin!';
+                        el.focus(); 
+                        return;
+                    }
+                }
+            }
+            if (!imagesData.cccd_front || !imagesData.cccd_back || !imagesData.portrait) {
+                alert('❌ Vui lòng CHỤP ĐỦ 3 ẢNH hồ sơ (CCCD 2 mặt + Ảnh chân dung)!');
+                statusDiv.style.color = '#f87171';
+                statusDiv.innerText = '❌ Vui lòng chụp đủ 3 ảnh!';
+                return;
+            }
+        }
+
+        const submitBtn = document.getElementById('submitBtn');
+        const originalBtnText = submitBtn.innerHTML;
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> ĐANG GỬI HỒ SƠ...';
+
+        statusDiv.style.color = '#f8fafc';
+        statusDiv.innerText = '⏳ Đang tải dữ liệu hồ sơ lên hệ thống...';
+
+        const getValue = (id) => {
+            const el = document.getElementById(id);
+            return el && el.offsetParent !== null ? el.value.trim() : '';
+        };
+
+        const formData = new FormData();
+        formData.append('category', currentCategory);
+        
+        if (currentCategory === 'Vay Tiêu Dùng') {
+            formData.append('vtd_type', getValue('vtd_type'));
+        }
+        
+        // Các trường chung
+        formData.append('fullname', getValue('fullname'));
+        formData.append('address', getValue('address'));
+        formData.append('phone', getValue('phone'));
+        formData.append('zalo_phone', getValue('zalo_phone'));
+        formData.append('fb_kh', getValue('fb_kh'));
+        formData.append('job', getValue('job'));
+        formData.append('workplace', getValue('workplace'));
+        formData.append('income', getValue('income'));
+
+        // Tham chiếu
+        formData.append('ref1_name', getValue('ref1_name'));
+        formData.append('ref1_rel', getValue('ref1_rel'));
+        formData.append('ref1_phone', getValue('ref1_phone'));
+        formData.append('ref2_name', getValue('ref2_name'));
+        formData.append('ref2_rel', getValue('ref2_rel'));
+        formData.append('ref2_phone', getValue('ref2_phone'));
+
+        // Máy
+        formData.append('device_type', getValue('device_type')); 
+        formData.append('device_color', getValue('device_color'));
+        formData.append('device_storage', getValue('device_storage')); 
+        formData.append('imei', getValue('imei'));
+        
+        // Vay & Góp
+        let loan_amount_val = '';
+        if (currentCategory === 'Vay Tiêu Dùng') {
+            const amountSelect = document.getElementById('loan_amount_select');
+            const selectedOption = amountSelect.options[amountSelect.selectedIndex];
+            loan_amount_val = selectedOption ? selectedOption.textContent : '';
+        } else {
+            loan_amount_val = document.getElementById('loan_amount_input').value;
+        }
+
+        formData.append('loan_amount', loan_amount_val);
+        formData.append('loan_term', getValue('loan_term'));
+        formData.append('monthly_payment', getValue('monthly_payment'));
+
+        if (currentCategory === 'Trả Góp Máy') {
+            formData.append('device_value', getValue('device_value'));
+            formData.append('prepaid_amount', getValue('prepaid_amount'));
+            formData.append('store_name', getValue('store_name'));
+            formData.append('store_phone', getValue('store_phone'));
+            formData.append('store_address', getValue('store_address'));
+        } else {
+            const type = getValue('vtd_type');
+            if(type === 'icloud') {
+                formData.append('server', getValue('server'));
+                formData.append('ctv', getValue('ctv'));
+                formData.append('install_staff', getValue('install_staff'));
+            } else if(type === 'store') {
+                formData.append('store_name', getValue('store_name'));
+                formData.append('store_phone', getValue('store_phone'));
+                formData.append('store_address', getValue('store_address'));
+            }
+        }
+
+        if (imagesData.cccd_front) formData.append('cccd_front', imagesData.cccd_front);
+        if (imagesData.cccd_back) formData.append('cccd_back', imagesData.cccd_back);
+        if (imagesData.portrait) formData.append('portrait', imagesData.portrait);
+
+        try {
+            const response = await fetch('/api/submit-form', {
+                method: 'POST',
+                body: formData
+            });
+            const result = await response.json();
+
+            if (result.success) {
+                alert('✅ ĐÃ GỬI HỒ SƠ THÀNH CÔNG!');
+                statusDiv.style.color = 'var(--primary)';
+                statusDiv.innerText = '✅ Đã gửi hồ sơ thành công!';
+                document.getElementById('telegramForm').reset();
+                
+                document.getElementById('term1').checked = false;
+                document.getElementById('term2').checked = false;
+                
+                ['cccd_front', 'cccd_back', 'portrait'].forEach(type => {
+                    imagesData[type] = null;
+                    document.getElementById(`preview-${type}`).style.display = 'none';
+                    const labelSpan = document.getElementById(`label-${type}`);
+                    if (labelSpan) {
+                        labelSpan.innerText = (type === 'portrait') ? 'Mở Cam Trước Selfie' : 'Mở Camera Điện Thoại';
+                    }
+                });
+                document.querySelectorAll('.error-msg').forEach(el => el.style.display = 'none');
+                document.querySelectorAll('.input-error').forEach(el => el.classList.remove('input-error'));
+                
+                if(currentCategory === 'Vay Tiêu Dùng') {
+                    document.querySelectorAll('.group-store').forEach(el => el.style.display = 'none');
+                    document.querySelectorAll('.group-icloud').forEach(el => el.style.display = 'none');
+                }
+
+            } else {
+                throw new Error(result.message);
+            }
+        } catch (error) {
+            alert('❌ Lỗi gửi hồ sơ: ' + error.message);
+            statusDiv.style.color = '#f87171';
+            statusDiv.innerText = '❌ Lỗi gửi hồ sơ: ' + error.message;
+        } finally {
+            submitBtn.innerHTML = originalBtnText;
+            toggleSubmitButton(); 
+        }
+    });
+
+    window.onload = function() {
+        initDeviceDropdowns();
+        initLoanOptions();
+        applyRolePermissions();
+        bindCalcEvents();
+        updateQuickCalc();
+    };
+</script>
+
+</body>
+</html>
