@@ -119,7 +119,7 @@
         .welcome-card {
             background: linear-gradient(135deg, #2a2856, #322b6d);
             border: 1px solid #4a4580; border-radius: 20px;
-            padding: 20px; text-align: center; margin-bottom: 16px;
+            padding: 20px; text-align: center; margin-bottom: 20px;
         }
         .welcome-card .title { font-size: 19px; font-weight: 800; margin-bottom: 6px; cursor: pointer; user-select: none; color: #fff; }
         .welcome-card .subtitle { font-size: 12px; color: #cbd5e1; margin-bottom: 16px; line-height: 1.4; }
@@ -134,38 +134,6 @@
         .btn-link:hover { transform: translateY(-2px); }
         .btn-zalo { background: linear-gradient(135deg, #0ea5e9, #0284c7); box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25); }
         .btn-phone { background: linear-gradient(135deg, #16a34a, #15803d); box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25); }
-
-        /* DẢI CAM KẾT NHANH (4 THẺ NHỎ) */
-        .trust-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
-            margin-bottom: 18px;
-        }
-        .trust-card {
-            background: #171b25;
-            border: 1px solid var(--card-border);
-            border-radius: 14px;
-            padding: 11px 12px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .trust-icon {
-            width: 34px;
-            height: 34px;
-            border-radius: 10px;
-            background: var(--primary-light);
-            border: 1px solid rgba(56, 189, 248, 0.35);
-            color: var(--primary);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 15px;
-            flex-shrink: 0;
-        }
-        .trust-title { font-size: 12px; font-weight: 800; color: var(--text-main); line-height: 1.25; }
-        .trust-sub { font-size: 10px; color: var(--text-muted); margin-top: 2px; line-height: 1.25; }
 
         .section-header {
             font-size: 12px; font-weight: 800; color: var(--primary);
@@ -332,13 +300,12 @@
         }
         .btn-help-inline:hover { background: rgba(56, 189, 248, 0.28); }
 
-        input[type="text"], input[type="password"], input[type="tel"], input[type="url"], textarea, select {
+        input[type="text"], input[type="password"], input[type="tel"], input[type="url"], select {
             width: 100%; padding: 14px 14px; border: 1px solid var(--card-border);
             border-radius: 12px; background: #171b25; color: #f8fafc; font-size: 14px; outline: none;
             transition: border-color 0.2s, box-shadow 0.2s;
         }
-        textarea { resize: vertical; min-height: 76px; }
-        input::placeholder, textarea::placeholder { color: #64748b; }
+        input::placeholder { color: #64748b; }
 
         select {
             appearance: none;
@@ -350,7 +317,7 @@
             padding-right: 40px;
         }
         select option { background: var(--card-bg); color: #fff; }
-        input:focus, textarea:focus, select:focus { border-color: var(--primary); box-shadow: 0 0 8px rgba(56, 189, 248, 0.3); }
+        input:focus, select:focus { border-color: var(--primary); box-shadow: 0 0 8px rgba(56, 189, 248, 0.3); }
 
         .highlight-monthly-box {
             background: rgba(16, 185, 129, 0.1) !important;
@@ -506,7 +473,7 @@
             .grid { grid-template-columns: 1fr; }
             .full-width { grid-column: span 1; }
             .app-container { padding: 20px 16px; border-radius: 20px; }
-            input[type="text"], input[type="password"], input[type="tel"], input[type="url"], textarea, select {
+            input[type="text"], input[type="password"], input[type="tel"], input[type="url"], select {
                 font-size: 16px;
             }
             .action-btns { flex-direction: row; }
@@ -584,57 +551,6 @@
         </div>
     </div>
 
-    <!-- MODAL HỖ TRỢ KHÁCH CŨ (TẤT TOÁN / GIA HẠN / THU MUA MÁY) -->
-    <div id="supportModal" class="modal-overlay" onclick="if(event.target===this) closeSupportModal()">
-        <div class="modal-box" style="text-align: left;">
-            <div style="text-align: center; margin-bottom: 14px;">
-                <i class="fa-solid fa-headset" style="font-size: 34px; color: var(--primary); margin-bottom: 8px;"></i>
-                <h3 style="font-size: 16px; color: #f8fafc;">Hỗ Trợ Khách Hàng Đang Vay</h3>
-                <p style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">Gửi yêu cầu trực tiếp tới CSKH xử lý ưu tiên</p>
-            </div>
-            <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px;">
-                <input type="text" id="supHpWebsite" class="hp-field" tabindex="-1" autocomplete="off">
-                <div>
-                    <label>Nhu cầu hỗ trợ:</label>
-                    <select id="supType">
-                        <option value="Tất toán sớm hợp đồng">Tất toán sớm hợp đồng</option>
-                        <option value="Xin gia hạn kỳ đóng">Xin gia hạn kỳ đóng</option>
-                        <option value="Thu mua / bán lại máy đang vay">Thu mua / bán lại máy đang vay</option>
-                        <option value="Hỗ trợ kỹ thuật / Khác">Hỗ trợ kỹ thuật / Khác</option>
-                    </select>
-                </div>
-                <div>
-                    <label>Họ tên khách hàng:</label>
-                    <input type="text" id="supName" placeholder="Nhập họ tên trên hợp đồng">
-                </div>
-                <div>
-                    <label>Số điện thoại liên hệ:</label>
-                    <input type="tel" id="supPhone" placeholder="09x... (10 số)" oninput="this.value=this.value.replace(/[^0-9]/g,'')">
-                </div>
-                <div>
-                    <label>Dòng máy đang vay (không bắt buộc):</label>
-                    <input type="text" id="supDevice" placeholder="VD: iPhone 14 Pro Max 128GB">
-                </div>
-                <div>
-                    <label>Ghi chú thêm:</label>
-                    <textarea id="supNote" placeholder="VD: Muốn tất toán trong hôm nay, xin số tiền cụ thể..."></textarea>
-                </div>
-                <div id="supportCaptchaBox" class="captcha-box captcha-wrapper" style="margin-top: 4px;">
-                    <label style="margin:0; color:var(--primary);"><i class="fa-solid fa-shield-halved"></i> Xác nhận chống spam:</label>
-                    <div class="captcha-row">
-                        <div id="supCaptchaQuestion" class="captcha-question">...</div>
-                        <input type="tel" id="supCaptchaAnswer" placeholder="Kết quả" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'')">
-                        <button type="button" class="btn-refresh-captcha" onclick="loadCaptcha('support')" title="Đổi câu hỏi"><i class="fa-solid fa-rotate"></i></button>
-                    </div>
-                </div>
-            </div>
-            <div style="display: flex; gap: 10px;">
-                <button type="button" class="btn-act btn-file" onclick="closeSupportModal()">Đóng</button>
-                <button type="button" id="btnSubmitSupport" class="btn-act btn-cam" onclick="submitSupportRequest()">Gửi Yêu Cầu</button>
-            </div>
-        </div>
-    </div>
-
     <!-- DASHBOARD -->
     <div id="dashboardScreen">
         <div class="welcome-card">
@@ -647,38 +563,6 @@
                 <a href="tel:0377121998" class="btn-link btn-phone">
                     <i class="fa-solid fa-phone"></i> Gọi: 0377121998
                 </a>
-            </div>
-        </div>
-
-        <!-- DẢI CAM KẾT NHANH (4 THẺ NHỎ) -->
-        <div class="trust-grid">
-            <div class="trust-card">
-                <div class="trust-icon"><i class="fa-solid fa-mobile-screen"></i></div>
-                <div>
-                    <div class="trust-title">Không giữ máy</div>
-                    <div class="trust-sub">Vẫn dùng máy bình thường</div>
-                </div>
-            </div>
-            <div class="trust-card">
-                <div class="trust-icon"><i class="fa-solid fa-id-card"></i></div>
-                <div>
-                    <div class="trust-title">Không giữ CCCD</div>
-                    <div class="trust-sub">Chỉ chụp ảnh đối chiếu</div>
-                </div>
-            </div>
-            <div class="trust-card">
-                <div class="trust-icon"><i class="fa-solid fa-bolt"></i></div>
-                <div>
-                    <div class="trust-title">Giải ngân 15 phút</div>
-                    <div class="trust-sub">Chuyển khoản nhanh 24/7</div>
-                </div>
-            </div>
-            <div class="trust-card">
-                <div class="trust-icon"><i class="fa-solid fa-shield-halved"></i></div>
-                <div>
-                    <div class="trust-title">Bảo mật tuyệt đối</div>
-                    <div class="trust-sub">An toàn thông tin hồ sơ</div>
-                </div>
             </div>
         </div>
 
@@ -701,16 +585,6 @@
                 <div style="flex: 1;">
                     <div style="font-size: 15px; font-weight: 700; color: #f8fafc;">Vay Tiêu Dùng</div>
                     <div style="font-size: 12px; color: var(--text-muted); margin-top:4px;">Hạn mức linh hoạt từ 2tr - 20tr VNĐ</div>
-                </div>
-                <i class="fa-solid fa-chevron-right" style="color:var(--text-muted); font-size:14px;"></i>
-            </div>
-            <div class="menu-card" onclick="openSupportModal()">
-                <div class="icon-box" style="background: linear-gradient(135deg, #a855f7, #7e22ce);">
-                    <i class="fa-solid fa-headset"></i>
-                </div>
-                <div style="flex: 1;">
-                    <div style="font-size: 15px; font-weight: 700; color: #f8fafc;">Hỗ Trợ Khách Cũ</div>
-                    <div style="font-size: 12px; color: var(--text-muted); margin-top:4px;">Tất toán sớm · Gia hạn kỳ góp · Thu mua lại máy</div>
                 </div>
                 <i class="fa-solid fa-chevron-right" style="color:var(--text-muted); font-size:14px;"></i>
             </div>
@@ -808,7 +682,7 @@
         </div>
         <div class="faq-item" onclick="toggleFaq(this)">
             <div class="faq-question">Có hỗ trợ tất toán sớm hoặc thu mua lại máy không? <i class="fa-solid fa-chevron-down" style="font-size: 12px;"></i></div>
-            <div class="faq-answer">Có. Bạn có thể bấm vào mục <b>Hỗ Trợ Khách Cũ</b> ngay trên trang chủ để đăng ký tất toán sớm, xin gia hạn hoặc yêu cầu thu mua lại máy khi không còn nhu cầu sử dụng.</div>
+            <div class="faq-answer">Có. Khi cần tất toán sớm, gia hạn kỳ góp hoặc thu mua lại máy, bạn chỉ cần nhắn trực tiếp qua Zalo hoặc gọi Hotline <b>0377121998</b> để nhân viên hỗ trợ nhanh nhất.</div>
         </div>
         <div class="faq-item" onclick="toggleFaq(this)">
             <div class="faq-question">Thông tin cá nhân và hình ảnh có được bảo mật không? <i class="fa-solid fa-chevron-down" style="font-size: 12px;"></i></div>
@@ -1077,7 +951,7 @@
                 <div class="captcha-row">
                     <div id="formCaptchaQuestion" class="captcha-question">...</div>
                     <input type="tel" id="formCaptchaAnswer" placeholder="Nhập đáp án" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'')">
-                    <button type="button" class="btn-refresh-captcha" onclick="loadCaptcha('form')" title="Đổi câu hỏi"><i class="fa-solid fa-rotate"></i></button>
+                    <button type="button" class="btn-refresh-captcha" onclick="loadCaptcha()" title="Đổi câu hỏi"><i class="fa-solid fa-rotate"></i></button>
                 </div>
             </div>
 
@@ -1136,20 +1010,14 @@
     function openImeiGuideModal() { document.getElementById('imeiGuideModal').style.display = 'flex'; }
     function closeImeiGuideModal() { document.getElementById('imeiGuideModal').style.display = 'none'; }
 
-    function openSupportModal() {
-        document.getElementById('supportModal').style.display = 'flex';
-        if (!currentAccount) loadCaptcha('support');
-    }
-    function closeSupportModal() { document.getElementById('supportModal').style.display = 'none'; }
-
     /* =========================================================
        CAPTCHA CHỐNG SPAM TỪ SERVER
        ========================================================= */
-    const captchaTokens = { form: '', support: '' };
+    let formCaptchaToken = '';
 
-    async function loadCaptcha(target) {
-        const qEl = document.getElementById(target === 'form' ? 'formCaptchaQuestion' : 'supCaptchaQuestion');
-        const aEl = document.getElementById(target === 'form' ? 'formCaptchaAnswer' : 'supCaptchaAnswer');
+    async function loadCaptcha() {
+        const qEl = document.getElementById('formCaptchaQuestion');
+        const aEl = document.getElementById('formCaptchaAnswer');
         if (!qEl) return;
         qEl.innerText = '...';
         if (aEl) aEl.value = '';
@@ -1157,7 +1025,7 @@
             const res = await fetch('/api/captcha');
             const data = await res.json();
             if (data.success) {
-                captchaTokens[target] = data.token;
+                formCaptchaToken = data.token;
                 qEl.innerText = data.question;
             }
         } catch (e) {
@@ -1231,68 +1099,6 @@
                 opt.textContent = storage;
                 storageSelect.appendChild(opt);
             });
-        }
-    }
-
-    /* =========================================================
-       HỖ TRỢ KHÁCH CŨ
-       ========================================================= */
-    async function submitSupportRequest() {
-        const requestType = document.getElementById('supType').value;
-        const fullname = document.getElementById('supName').value.trim();
-        const phone = document.getElementById('supPhone').value.replace(/\D/g, '');
-        const deviceInfo = document.getElementById('supDevice').value.trim();
-        const note = document.getElementById('supNote').value.trim();
-        const website_url = document.getElementById('supHpWebsite').value;
-        const captcha_answer = document.getElementById('supCaptchaAnswer').value.trim();
-
-        if (!fullname) { showToast('Vui lòng nhập họ tên!', 'error'); return; }
-        if (!/^0\d{9}$/.test(phone)) { showToast('SĐT phải bắt đầu bằng số 0 và đúng 10 số!', 'error'); return; }
-        if (!currentAccount && !captcha_answer) {
-            showToast('Vui lòng nhập kết quả phép tính chống spam!', 'error');
-            document.getElementById('supCaptchaAnswer').focus();
-            return;
-        }
-
-        const btn = document.getElementById('btnSubmitSupport');
-        btn.disabled = true;
-        btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Đang gửi...';
-
-        try {
-            const headers = { 'Content-Type': 'application/json' };
-            if (adminToken) headers['X-Admin-Token'] = adminToken;
-
-            const res = await fetch('/api/support-request', {
-                method: 'POST',
-                headers,
-                body: JSON.stringify({
-                    fullname,
-                    phone,
-                    requestType,
-                    deviceInfo,
-                    note,
-                    website_url,
-                    captcha_token: captchaTokens.support,
-                    captcha_answer
-                })
-            });
-            const data = await res.json();
-            if (!data.success) {
-                if (data.code === 'CAPTCHA_INVALID') loadCaptcha('support');
-                throw new Error(data.message);
-            }
-
-            showToast('✅ ' + data.message, 'success');
-            document.getElementById('supName').value = '';
-            document.getElementById('supPhone').value = '';
-            document.getElementById('supDevice').value = '';
-            document.getElementById('supNote').value = '';
-            closeSupportModal();
-        } catch (err) {
-            showToast('❌ ' + err.message, 'error');
-        } finally {
-            btn.disabled = false;
-            btn.innerHTML = 'Gửi Yêu Cầu';
         }
     }
 
@@ -1836,7 +1642,7 @@
 
         restoreFormDraft();
         applyRolePermissions();
-        if (!currentAccount) loadCaptcha('form');
+        if (!currentAccount) loadCaptcha();
 
         document.getElementById('dashboardScreen').style.display = 'none';
         document.getElementById('formScreen').style.display = 'block';
@@ -2060,7 +1866,7 @@
         const formData = new FormData();
         formData.append('category', currentCategory);
         formData.append('website_url', document.getElementById('formHpWebsite').value);
-        formData.append('captcha_token', captchaTokens.form);
+        formData.append('captcha_token', formCaptchaToken);
         formData.append('captcha_answer', captchaAnswer);
 
         if (currentCategory === 'Vay Tiêu Dùng') {
@@ -2166,9 +1972,9 @@
                     document.querySelectorAll('.group-store').forEach(el => el.style.display = 'none');
                     document.querySelectorAll('.group-icloud').forEach(el => el.style.display = 'none');
                 }
-                if (!currentAccount) loadCaptcha('form');
+                if (!currentAccount) loadCaptcha();
             } else {
-                if (result.code === 'CAPTCHA_INVALID') loadCaptcha('form');
+                if (result.code === 'CAPTCHA_INVALID') loadCaptcha();
                 throw new Error(result.message);
             }
         } catch (error) {
