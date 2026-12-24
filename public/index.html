@@ -3,8 +3,43 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Hệ Thống Hồ Sơ Vay Online</title>
+    <title>Hệ Thống Hồ Sơ Vay AG Store</title>
+
+    <!-- Icon tab trình duyệt & màn hình chính điện thoại (đặt ảnh favicon.jpg vào thư mục public/ nếu có) -->
+    <link rel="icon" type="image/jpeg" href="/favicon.jpg?v=1">
+    <link rel="shortcut icon" type="image/jpeg" href="/favicon.jpg?v=1">
+    <link rel="apple-touch-icon" href="/favicon.jpg?v=1">
+
+    <meta property="og:title" content="Hệ Thống Hồ Sơ Vay AG Store">
+    <meta property="og:description" content="Duyệt tự động 24/7 - Giải ngân siêu tốc">
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tự bo tròn favicon nếu có file /favicon.jpg -->
+    <script>
+    (function () {
+        const img = new Image();
+        img.onload = function () {
+            const size = 128;
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            ctx.beginPath();
+            ctx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2);
+            ctx.closePath();
+            ctx.clip();
+            ctx.drawImage(img, 0, 0, size, size);
+            const roundedUrl = canvas.toDataURL('image/png');
+            document.querySelectorAll("link[rel='icon'], link[rel='shortcut icon']").forEach((el) => {
+                el.type = 'image/png';
+                el.href = roundedUrl;
+            });
+        };
+        img.src = '/favicon.jpg?v=1';
+    })();
+    </script>
+
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
 
@@ -21,7 +56,7 @@
             --card-border: #334155;
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
-            
+
             --btn-cam-bg: linear-gradient(135deg, #38bdf8, #2563eb);
             --btn-file-bg: #262e3d;
             --btn-submit-bg: linear-gradient(135deg, #38bdf8, #0284c7);
@@ -38,7 +73,7 @@
             justify-content: center;
             align-items: center;
             color: var(--text-main);
-            padding: 15px 10px;
+            padding: 15px 10px 28px 10px;
         }
 
         @keyframes fadeIn {
@@ -71,6 +106,7 @@
             border-radius: 50%; display: flex; align-items: center; justify-content: center;
             font-size: 14px; font-weight: bold; color: #fff;
             box-shadow: 0 2px 6px rgba(139, 92, 246, 0.3);
+            flex-shrink: 0;
         }
 
         .btn-nav {
@@ -83,7 +119,7 @@
         .welcome-card {
             background: linear-gradient(135deg, #2a2856, #322b6d);
             border: 1px solid #4a4580; border-radius: 20px;
-            padding: 20px; text-align: center; margin-bottom: 20px;
+            padding: 20px; text-align: center; margin-bottom: 16px;
         }
         .welcome-card .title { font-size: 19px; font-weight: 800; margin-bottom: 6px; cursor: pointer; user-select: none; color: #fff; }
         .welcome-card .subtitle { font-size: 12px; color: #cbd5e1; margin-bottom: 16px; line-height: 1.4; }
@@ -97,7 +133,39 @@
         }
         .btn-link:hover { transform: translateY(-2px); }
         .btn-zalo { background: linear-gradient(135deg, #0ea5e9, #0284c7); box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25); }
-        .btn-facebook { background: linear-gradient(135deg, #3b82f6, #1d4ed8); box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25); }
+        .btn-phone { background: linear-gradient(135deg, #16a34a, #15803d); box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25); }
+
+        /* DẢI CAM KẾT NHANH (4 THẺ NHỎ) */
+        .trust-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .trust-card {
+            background: #171b25;
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 11px 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .trust-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: var(--primary-light);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            flex-shrink: 0;
+        }
+        .trust-title { font-size: 12px; font-weight: 800; color: var(--text-main); line-height: 1.25; }
+        .trust-sub { font-size: 10px; color: var(--text-muted); margin-top: 2px; line-height: 1.25; }
 
         .section-header {
             font-size: 12px; font-weight: 800; color: var(--primary);
@@ -118,11 +186,70 @@
             display: flex; align-items: center; justify-content: center; font-size: 22px; color: #fff; flex-shrink: 0;
         }
 
-        .calc-box { margin-top: 10px; padding: 0 4px; }
-        
+        /* MÁY TÍNH KHOẢN VAY & LỊCH ĐÓNG 30 NGÀY/KỲ */
+        .calc-box {
+            margin-top: 10px;
+            padding: 16px;
+            background: #171b25;
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+        }
+
+        .btn-schedule-toggle {
+            width: 100%;
+            margin-top: 14px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: var(--card-surface);
+            border: 1px dashed rgba(56, 189, 248, 0.5);
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background 0.2s;
+        }
+        .btn-schedule-toggle:hover { background: #2f394c; }
+
+        .schedule-wrap {
+            display: none;
+            margin-top: 12px;
+            border-top: 1px solid var(--card-border);
+            padding-top: 12px;
+        }
+        .schedule-note { font-size: 11px; color: var(--text-muted); margin-bottom: 10px; line-height: 1.45; }
+        .schedule-note b { color: var(--primary); }
+        .schedule-summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .schedule-stat {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            padding: 8px 6px;
+            text-align: center;
+        }
+        .schedule-stat-label { font-size: 10px; color: var(--text-muted); }
+        .schedule-stat-val { font-size: 12px; font-weight: 800; color: var(--primary); margin-top: 3px; }
+
+        .schedule-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+        .schedule-table th, .schedule-table td {
+            padding: 8px 6px;
+            border-bottom: 1px solid rgba(51, 65, 85, 0.7);
+            text-align: left;
+        }
+        .schedule-table th { color: var(--primary); font-size: 11px; text-transform: uppercase; }
+        .schedule-table td:last-child, .schedule-table th:last-child { text-align: right; font-weight: 700; }
+
         .range-slider {
             width: 100%; height: 8px; border-radius: 4px; background: #334155;
-            outline: none; margin: 12px 0 24px 0; accent-color: var(--primary); cursor: pointer;
+            outline: none; margin: 12px 0 22px 0; accent-color: var(--primary); cursor: pointer;
             -webkit-appearance: none;
         }
         .range-slider::-webkit-slider-thumb {
@@ -140,18 +267,44 @@
             display: flex; align-items: center; justify-content: center; margin: 0 auto 10px auto; font-size: 13px; font-weight: bold;
         }
 
-        .faq-item { background: transparent; border: 1px solid var(--card-border); border-radius: 12px; padding: 14px; margin-bottom: 10px; font-size: 13px; cursor: pointer; }
-        .faq-question { font-weight: 600; display: flex; justify-content: space-between; align-items: center; color: var(--text-main); }
+        .faq-item { background: transparent; border: 1px solid var(--card-border); border-radius: 12px; padding: 14px; margin-bottom: 10px; font-size: 13px; cursor: pointer; transition: border-color 0.2s; }
+        .faq-item:hover { border-color: var(--primary); }
+        .faq-question { font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 10px; color: var(--text-main); }
         .faq-answer { font-size: 12px; color: var(--text-muted); margin-top: 10px; display: none; line-height: 1.6; }
 
         .form-screen, .account-mgr-screen { display: none; animation: fadeIn 0.3s ease-out forwards; }
-        
+
         .btn-back {
             background: var(--card-surface); color: #f8fafc; border: 1px solid var(--card-border);
-            padding: 10px 16px; border-radius: 12px; cursor: pointer; font-weight: 700; font-size: 12px; margin-bottom: 20px;
+            padding: 10px 16px; border-radius: 12px; cursor: pointer; font-weight: 700; font-size: 12px; margin-bottom: 16px;
             display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s;
         }
         .btn-back:hover { background: #334155; }
+
+        .draft-banner {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-bottom: 14px;
+            font-size: 11px;
+            color: #bae6fd;
+        }
+        .btn-clear-draft {
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid #f87171;
+            color: #fecaca;
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
 
         .form-section-title {
             font-size: 12px; font-weight: 800; color: var(--primary); margin: 20px 0 12px 0;
@@ -162,13 +315,31 @@
         .full-width { grid-column: span 2; }
 
         label { font-size: 12px; display: block; margin-top: 4px; color: var(--text-main); font-weight: 600; margin-bottom: 6px; }
-        
-        input[type="text"], input[type="password"], input[type="tel"], input[type="url"], select {
+        .label-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 4px; margin-bottom: 6px; }
+        .label-row label { margin: 0; }
+        .btn-help-inline {
+            background: var(--primary-light);
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            color: var(--primary);
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 999px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .btn-help-inline:hover { background: rgba(56, 189, 248, 0.28); }
+
+        input[type="text"], input[type="password"], input[type="tel"], input[type="url"], textarea, select {
             width: 100%; padding: 14px 14px; border: 1px solid var(--card-border);
-            border-radius: 12px; background: transparent; color: #f8fafc; font-size: 14px; outline: none;
+            border-radius: 12px; background: #171b25; color: #f8fafc; font-size: 14px; outline: none;
             transition: border-color 0.2s, box-shadow 0.2s;
         }
-        
+        textarea { resize: vertical; min-height: 76px; }
+        input::placeholder, textarea::placeholder { color: #64748b; }
+
         select {
             appearance: none;
             -webkit-appearance: none;
@@ -179,7 +350,7 @@
             padding-right: 40px;
         }
         select option { background: var(--card-bg); color: #fff; }
-        input:focus, select:focus { border-color: var(--primary); box-shadow: 0 0 8px rgba(56, 189, 248, 0.3); }
+        input:focus, textarea:focus, select:focus { border-color: var(--primary); box-shadow: 0 0 8px rgba(56, 189, 248, 0.3); }
 
         .highlight-monthly-box {
             background: rgba(16, 185, 129, 0.1) !important;
@@ -194,12 +365,54 @@
             letter-spacing: 1px;
         }
 
+        /* KHỐI MÃ XÁC NHẬN CHỐNG SPAM */
+        .captcha-box {
+            background: #171b25;
+            border: 1.5px solid rgba(56, 189, 248, 0.45);
+            border-radius: 14px;
+            padding: 14px;
+            margin-top: 16px;
+        }
+        .captcha-row { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+        .captcha-question {
+            background: #0f172a;
+            border: 1px dashed var(--primary);
+            color: var(--primary);
+            font-size: 16px;
+            font-weight: 900;
+            padding: 12px 14px;
+            border-radius: 12px;
+            white-space: nowrap;
+            letter-spacing: 1px;
+            user-select: none;
+        }
+        .btn-refresh-captcha {
+            background: var(--card-surface);
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            color: var(--primary);
+            width: 44px;
+            height: 46px;
+            border-radius: 12px;
+            cursor: pointer;
+            flex-shrink: 0;
+            font-size: 15px;
+        }
+        .btn-refresh-captcha:hover { background: #334155; }
+        .hp-field {
+            position: absolute;
+            left: -9999px;
+            opacity: 0;
+            height: 0;
+            width: 0;
+            pointer-events: none;
+        }
+
         .terms-container {
             background: transparent;
             border: 1px solid var(--card-border);
             border-radius: 16px;
             padding: 16px;
-            margin-top: 24px;
+            margin-top: 20px;
             display: flex;
             flex-direction: column;
             gap: 14px;
@@ -214,18 +427,19 @@
         .error-msg { color: #f87171; font-size: 11px; font-weight: 600; margin-top: 6px; display: none; }
 
         .img-input-group { border: 1.5px dashed var(--card-border); padding: 18px; border-radius: 16px; background: transparent; margin-bottom: 16px; text-align: center; }
+        .compress-info { display: none; font-size: 11px; font-weight: 700; color: var(--success); margin-bottom: 10px; }
         .action-btns { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; justify-content: center; }
-        
+
         .btn-act { width: 100%; padding: 14px; font-size: 13px; border: none; border-radius: 12px; cursor: pointer; font-weight: 700; color: #fff; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.2s; }
         .btn-act:hover { transform: translateY(-2px); }
         .btn-file { background: var(--btn-file-bg); color: #f8fafc; border: 1px solid var(--card-border); }
-        .btn-cam { background: var(--btn-cam-bg); box-shadow: 0 4px 10px rgba(56, 189, 248, 0.2); }
-        
-        .preview-img { width: 100%; max-height: 240px; margin-bottom: 12px; border-radius: 12px; display: none; object-fit: cover; border: 1px solid var(--card-border); }
+        .btn-cam, .btn-submit { background: var(--btn-cam-bg); box-shadow: 0 4px 10px rgba(56, 189, 248, 0.2); }
+
+        .preview-img { width: 100%; max-height: 240px; margin-bottom: 10px; border-radius: 12px; display: none; object-fit: cover; border: 1px solid var(--card-border); }
 
         button[type="submit"] {
             width: 100%; background: var(--btn-submit-bg); color: #fff;
-            border: none; padding: 16px; margin-top: 24px; border-radius: 14px; font-weight: 800;
+            border: none; padding: 16px; margin-top: 20px; border-radius: 14px; font-weight: 800;
             font-size: 15px; cursor: pointer; box-shadow: 0 4px 16px var(--btn-submit-glow); transition: all 0.2s;
             letter-spacing: 0.5px;
         }
@@ -236,25 +450,72 @@
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(6px);
             display: none; justify-content: center; align-items: center; z-index: 999;
+            padding: 16px;
         }
-        .modal-box { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 20px; padding: 24px; width: 90%; max-width: 340px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
+        .modal-box {
+            background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 20px;
+            padding: 22px; width: 100%; max-width: 390px; text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5); max-height: 90vh; overflow-y: auto;
+        }
+        .guide-step {
+            text-align: left;
+            background: #171b25;
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 10px;
+            font-size: 12px;
+            line-height: 1.6;
+            color: var(--text-muted);
+        }
+        .guide-step b { color: var(--primary); }
 
         .user-list-item { display: flex; justify-content: space-between; align-items: center; background: #171b25; padding: 12px; border-radius: 10px; margin-bottom: 8px; font-size: 12px; border: 1px solid var(--card-border); }
 
         #status { margin-top: 16px; text-align: center; font-weight: 700; font-size: 13px; }
 
-        @media (max-width: 600px) { 
-            .grid { grid-template-columns: 1fr; } 
-            .full-width { grid-column: span 1; } 
+        #toastContainer {
+            position: fixed;
+            top: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1200;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            width: 92%;
+            max-width: 420px;
+            pointer-events: none;
+        }
+        .app-toast {
+            background: #1e293b;
+            border: 1.5px solid var(--primary);
+            color: #f8fafc;
+            padding: 12px 16px;
+            border-radius: 14px;
+            font-size: 13px;
+            font-weight: 700;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+            animation: fadeIn 0.25s ease-out forwards;
+            text-align: center;
+        }
+        .app-toast.error { border-color: #f87171; color: #fecaca; }
+        .app-toast.success { border-color: var(--success); color: #a7f3d0; }
+
+        @media (max-width: 600px) {
+            .grid { grid-template-columns: 1fr; }
+            .full-width { grid-column: span 1; }
             .app-container { padding: 20px 16px; border-radius: 20px; }
-            input[type="text"], input[type="password"], input[type="tel"], input[type="url"], select {
-                font-size: 16px; 
+            input[type="text"], input[type="password"], input[type="tel"], input[type="url"], textarea, select {
+                font-size: 16px;
             }
             .action-btns { flex-direction: row; }
         }
     </style>
 </head>
 <body>
+
+<div id="toastContainer"></div>
 
 <div class="app-container">
 
@@ -284,11 +545,92 @@
             <h3 style="font-size: 16px; margin-bottom: 16px; color: #f8fafc;">Đăng Nhập Quản Trị</h3>
             <div style="display: flex; flex-direction: column; gap: 10px; text-align: left; margin-bottom: 20px;">
                 <input type="text" id="adminUser" placeholder="Tên đăng nhập...">
-                <input type="password" id="adminPassword" placeholder="Mật khẩu...">
+                <input type="password" id="adminPassword" placeholder="Mật khẩu..." onkeydown="if(event.key==='Enter') verifyAdminLogin()">
             </div>
             <div style="display: flex; gap: 10px;">
                 <button type="button" class="btn-act btn-file" onclick="closeLoginModal()">Hủy</button>
-                <button type="button" class="btn-act btn-cam" onclick="verifyAdminLogin()">Đăng Nhập</button>
+                <button type="button" id="btnLoginSubmit" class="btn-act btn-cam" onclick="verifyAdminLogin()">Đăng Nhập</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL XÁC NHẬN -->
+    <div id="confirmModal" class="modal-overlay">
+        <div class="modal-box">
+            <i class="fa-solid fa-circle-exclamation" style="font-size: 36px; color: #fbbf24; margin-bottom: 12px;"></i>
+            <h3 id="confirmModalMsg" style="font-size: 15px; margin-bottom: 20px; color: #f8fafc; line-height: 1.5;">Xác nhận thao tác?</h3>
+            <div style="display: flex; gap: 10px;">
+                <button type="button" class="btn-act btn-file" onclick="resolveConfirmModal(false)">Hủy</button>
+                <button type="button" class="btn-act btn-cam" onclick="resolveConfirmModal(true)">Đồng ý</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL HƯỚNG DẪN XEM IMEI -->
+    <div id="imeiGuideModal" class="modal-overlay" onclick="if(event.target===this) closeImeiGuideModal()">
+        <div class="modal-box">
+            <i class="fa-solid fa-mobile-screen-button" style="font-size: 34px; color: var(--primary); margin-bottom: 10px;"></i>
+            <h3 style="font-size: 16px; margin-bottom: 14px; color: #f8fafc;">Hướng Dẫn Xem Số IMEI</h3>
+            <div class="guide-step">
+                <b>Cách 1 (Nhanh nhất):</b><br>
+                Mở ứng dụng <b>Điện thoại</b> → Bấm <b>*#06#</b> → Màn hình tự hiển thị số <b>IMEI</b> (gồm đúng 15 chữ số).
+            </div>
+            <div class="guide-step">
+                <b>Cách 2 (Để copy dán nhanh):</b><br>
+                Vào <b>Cài đặt</b> → <b>Cài đặt chung</b> → <b>Giới thiệu</b> → Kéo xuống dòng <b>IMEI</b>.<br>
+                💡 <i>Mẹo: Nhấn giữ 2 giây vào dòng số để chọn <b>Sao chép</b> rồi dán vào form.</i>
+            </div>
+            <button type="button" class="btn-act btn-cam" onclick="closeImeiGuideModal()">Đã hiểu, quay lại nhập</button>
+        </div>
+    </div>
+
+    <!-- MODAL HỖ TRỢ KHÁCH CŨ (TẤT TOÁN / GIA HẠN / THU MUA MÁY) -->
+    <div id="supportModal" class="modal-overlay" onclick="if(event.target===this) closeSupportModal()">
+        <div class="modal-box" style="text-align: left;">
+            <div style="text-align: center; margin-bottom: 14px;">
+                <i class="fa-solid fa-headset" style="font-size: 34px; color: var(--primary); margin-bottom: 8px;"></i>
+                <h3 style="font-size: 16px; color: #f8fafc;">Hỗ Trợ Khách Hàng Đang Vay</h3>
+                <p style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">Gửi yêu cầu trực tiếp tới CSKH xử lý ưu tiên</p>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px;">
+                <input type="text" id="supHpWebsite" class="hp-field" tabindex="-1" autocomplete="off">
+                <div>
+                    <label>Nhu cầu hỗ trợ:</label>
+                    <select id="supType">
+                        <option value="Tất toán sớm hợp đồng">Tất toán sớm hợp đồng</option>
+                        <option value="Xin gia hạn kỳ đóng">Xin gia hạn kỳ đóng</option>
+                        <option value="Thu mua / bán lại máy đang vay">Thu mua / bán lại máy đang vay</option>
+                        <option value="Hỗ trợ kỹ thuật / Khác">Hỗ trợ kỹ thuật / Khác</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Họ tên khách hàng:</label>
+                    <input type="text" id="supName" placeholder="Nhập họ tên trên hợp đồng">
+                </div>
+                <div>
+                    <label>Số điện thoại liên hệ:</label>
+                    <input type="tel" id="supPhone" placeholder="09x... (10 số)" oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+                </div>
+                <div>
+                    <label>Dòng máy đang vay (không bắt buộc):</label>
+                    <input type="text" id="supDevice" placeholder="VD: iPhone 14 Pro Max 128GB">
+                </div>
+                <div>
+                    <label>Ghi chú thêm:</label>
+                    <textarea id="supNote" placeholder="VD: Muốn tất toán trong hôm nay, xin số tiền cụ thể..."></textarea>
+                </div>
+                <div id="supportCaptchaBox" class="captcha-box captcha-wrapper" style="margin-top: 4px;">
+                    <label style="margin:0; color:var(--primary);"><i class="fa-solid fa-shield-halved"></i> Xác nhận chống spam:</label>
+                    <div class="captcha-row">
+                        <div id="supCaptchaQuestion" class="captcha-question">...</div>
+                        <input type="tel" id="supCaptchaAnswer" placeholder="Kết quả" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+                        <button type="button" class="btn-refresh-captcha" onclick="loadCaptcha('support')" title="Đổi câu hỏi"><i class="fa-solid fa-rotate"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <button type="button" class="btn-act btn-file" onclick="closeSupportModal()">Đóng</button>
+                <button type="button" id="btnSubmitSupport" class="btn-act btn-cam" onclick="submitSupportRequest()">Gửi Yêu Cầu</button>
             </div>
         </div>
     </div>
@@ -299,16 +641,45 @@
             <h2 class="title" id="secretTriggerTitle">Hệ Thống Hồ Sơ Vay AG Store</h2>
             <p class="subtitle">Duyệt tự động 24/7 - Giải ngân siêu tốc về thẻ Internet Banking</p>
             <div class="link-group">
-    <!-- Cột 1: Nút Zalo -->
-    <a href="https://zalo.me/0377121998" target="_blank" class="btn-link btn-zalo">
-        <i class="fa-solid fa-comment-dots"></i> Zalo: 0377121998
-    </a>
-    
-    <!-- Cột 2: Nút Số điện thoại (đã sửa lỗi cú pháp) -->
-    <a href="tel:0377121998" class="btn-link btn-phone" style="background-color: #28a745; color: #ffffff; padding: 10px 20px; border-radius: 8px; text-decoration: none; display: flex; align-items: center; justify-content: center; font-weight: bold;">
-        <i class="fa-solid fa-phone"></i> Gọi: 0377121998
-    </a>
-</div>
+                <a href="https://zalo.me/0377121998" target="_blank" class="btn-link btn-zalo">
+                    <i class="fa-solid fa-comment-dots"></i> Zalo: 0377121998
+                </a>
+                <a href="tel:0377121998" class="btn-link btn-phone">
+                    <i class="fa-solid fa-phone"></i> Gọi: 0377121998
+                </a>
+            </div>
+        </div>
+
+        <!-- DẢI CAM KẾT NHANH (4 THẺ NHỎ) -->
+        <div class="trust-grid">
+            <div class="trust-card">
+                <div class="trust-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+                <div>
+                    <div class="trust-title">Không giữ máy</div>
+                    <div class="trust-sub">Vẫn dùng máy bình thường</div>
+                </div>
+            </div>
+            <div class="trust-card">
+                <div class="trust-icon"><i class="fa-solid fa-id-card"></i></div>
+                <div>
+                    <div class="trust-title">Không giữ CCCD</div>
+                    <div class="trust-sub">Chỉ chụp ảnh đối chiếu</div>
+                </div>
+            </div>
+            <div class="trust-card">
+                <div class="trust-icon"><i class="fa-solid fa-bolt"></i></div>
+                <div>
+                    <div class="trust-title">Giải ngân 15 phút</div>
+                    <div class="trust-sub">Chuyển khoản nhanh 24/7</div>
+                </div>
+            </div>
+            <div class="trust-card">
+                <div class="trust-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                <div>
+                    <div class="trust-title">Bảo mật tuyệt đối</div>
+                    <div class="trust-sub">An toàn thông tin hồ sơ</div>
+                </div>
+            </div>
         </div>
 
         <div class="section-header"><i class="fa-solid fa-layer-group"></i> CHỌN DỊCH VỤ CẦN ĐĂNG KÝ</div>
@@ -333,10 +704,20 @@
                 </div>
                 <i class="fa-solid fa-chevron-right" style="color:var(--text-muted); font-size:14px;"></i>
             </div>
+            <div class="menu-card" onclick="openSupportModal()">
+                <div class="icon-box" style="background: linear-gradient(135deg, #a855f7, #7e22ce);">
+                    <i class="fa-solid fa-headset"></i>
+                </div>
+                <div style="flex: 1;">
+                    <div style="font-size: 15px; font-weight: 700; color: #f8fafc;">Hỗ Trợ Khách Cũ</div>
+                    <div style="font-size: 12px; color: var(--text-muted); margin-top:4px;">Tất toán sớm · Gia hạn kỳ góp · Thu mua lại máy</div>
+                </div>
+                <i class="fa-solid fa-chevron-right" style="color:var(--text-muted); font-size:14px;"></i>
+            </div>
         </div>
 
         <div class="section-header">
-            <i class="fa-solid fa-calculator"></i> TÍNH THỬ KHOẢN VAY HÀNG THÁNG
+            <i class="fa-solid fa-calculator"></i> TÍNH THỬ KHOẢN VAY THEO KỲ (30 NGÀY)
         </div>
         <div class="calc-box">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
@@ -344,19 +725,51 @@
                 <span id="calcAmountLabel" style="color: var(--primary); font-size: 16px; font-weight: 800;">5.000.000 VNĐ</span>
             </div>
             <input type="range" min="2000000" max="20000000" step="500000" value="5000000" class="range-slider" id="calcAmountRange">
-            
+
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                <span style="font-size: 13px; font-weight: 700; color: #f8fafc;">Thời hạn:</span>
-                <span id="calcTermLabel" style="color: var(--purple); font-size: 16px; font-weight: 800;">3 Tháng</span>
+                <span style="font-size: 13px; font-weight: 700; color: #f8fafc;">Số kỳ đóng (30 ngày/kỳ):</span>
+                <span id="calcTermLabel" style="color: var(--purple); font-size: 16px; font-weight: 800;">3 Kỳ (90 ngày)</span>
             </div>
             <input type="range" min="1" max="9" step="1" value="3" class="range-slider" id="calcTermRange">
 
             <div style="border-top: 1px dashed var(--card-border); padding-top: 16px; margin-top: 12px; display: flex; justify-content: space-between; align-items: center;">
-                <span style="font-size: 13px; font-weight: 600; color: var(--text-muted);">Mức góp mỗi tháng:</span>
+                <span style="font-size: 13px; font-weight: 600; color: var(--text-muted);">Mức góp mỗi kỳ (30 ngày):</span>
                 <span id="calcMonthlyResult" style="color: var(--success); font-size: 20px; font-weight: 800;">2.041.667 VNĐ</span>
             </div>
+
+            <button type="button" class="btn-schedule-toggle" id="btnToggleSchedule" onclick="toggleInstallmentSchedule()">
+                <i class="fa-solid fa-calendar-days"></i> Xem lịch góp chi tiết (30 ngày/kỳ)
+            </button>
+
+            <div id="scheduleWrap" class="schedule-wrap">
+                <div class="schedule-note">* Lịch đóng tính cố định <b>30 ngày/kỳ</b> kể từ ngày giải ngân (hôm nay).</div>
+                <div class="schedule-summary">
+                    <div class="schedule-stat">
+                        <div class="schedule-stat-label">Tiền gốc</div>
+                        <div class="schedule-stat-val" id="schedPrincipal">0 đ</div>
+                    </div>
+                    <div class="schedule-stat">
+                        <div class="schedule-stat-label">Tổng phí/lãi</div>
+                        <div class="schedule-stat-val" id="schedInterest">0 đ</div>
+                    </div>
+                    <div class="schedule-stat">
+                        <div class="schedule-stat-label">Tổng phải trả</div>
+                        <div class="schedule-stat-val" id="schedTotal" style="color: var(--success);">0 đ</div>
+                    </div>
+                </div>
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>Kỳ đóng</th>
+                            <th>Ngày dự kiến</th>
+                            <th>Số tiền góp</th>
+                        </tr>
+                    </thead>
+                    <tbody id="scheduleTableBody"></tbody>
+                </table>
+            </div>
         </div>
-        
+
         <div class="section-header" style="margin-top: 28px;"><i class="fa-solid fa-list-check"></i> QUY TRÌNH ĐĂNG KÝ ĐƠN GIẢN</div>
         <div class="steps-grid">
             <div class="step-item">
@@ -375,15 +788,31 @@
                 <div style="font-size: 10px; color: var(--text-muted); margin-top:6px;">Chuyển khoản ATM</div>
             </div>
         </div>
-        
+
         <div class="section-header" style="margin-top: 28px;"><i class="fa-solid fa-circle-question"></i> CÂU HỎI THƯỜNG GẶP</div>
         <div class="faq-item" onclick="toggleFaq(this)">
             <div class="faq-question">Đăng ký hồ sơ cần chuẩn bị gì? <i class="fa-solid fa-chevron-down" style="font-size: 12px;"></i></div>
-            <div class="faq-answer">Bạn chỉ cần chuẩn bị CCCD chính chủ và chụp ảnh chân dung trực tiếp trên hệ thống là có thể đăng ký.</div>
+            <div class="faq-answer">Bạn chỉ cần chuẩn bị CCCD chính chủ, chiếc iPhone đang sử dụng và chụp ảnh chân dung trực tiếp trên hệ thống là có thể đăng ký.</div>
         </div>
         <div class="faq-item" onclick="toggleFaq(this)">
             <div class="faq-question">Bao lâu thì nhận được tiền giải ngân? <i class="fa-solid fa-chevron-down" style="font-size: 12px;"></i></div>
-            <div class="faq-answer">Sau khi điền đủ thông tin, hệ thống kiểm tra và giải ngân vào tài khoản ngân hàng của bạn từ 5 - 15 phút.</div>
+            <div class="faq-answer">Sau khi điền đủ thông tin và được thẩm định duyệt, hệ thống giải ngân chuyển khoản trực tiếp vào tài khoản ngân hàng của bạn trong 5 - 15 phút.</div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-question">Vay có bị giữ máy hay giữ CCCD gốc không? <i class="fa-solid fa-chevron-down" style="font-size: 12px;"></i></div>
+            <div class="faq-answer">Hoàn toàn KHÔNG. Bạn vẫn giữ và sử dụng iPhone bình thường hằng ngày, cũng không phải để lại giấy tờ gốc hay CCCD.</div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-question">Nợ xấu ngân hàng / CIC có được hỗ trợ duyệt không? <i class="fa-solid fa-chevron-down" style="font-size: 12px;"></i></div>
+            <div class="faq-answer">Hệ thống thẩm định dựa trên thiết bị và thông tin cá nhân thực tế, không kiểm tra điểm CIC ngân hàng nên khách đang có nợ xấu vẫn có thể đăng ký xét duyệt.</div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-question">Có hỗ trợ tất toán sớm hoặc thu mua lại máy không? <i class="fa-solid fa-chevron-down" style="font-size: 12px;"></i></div>
+            <div class="faq-answer">Có. Bạn có thể bấm vào mục <b>Hỗ Trợ Khách Cũ</b> ngay trên trang chủ để đăng ký tất toán sớm, xin gia hạn hoặc yêu cầu thu mua lại máy khi không còn nhu cầu sử dụng.</div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-question">Thông tin cá nhân và hình ảnh có được bảo mật không? <i class="fa-solid fa-chevron-down" style="font-size: 12px;"></i></div>
+            <div class="faq-answer">Mọi thông tin khách hàng chỉ dùng nội bộ cho quy trình thẩm định hợp đồng, được mã hóa đường truyền HTTPS và không chia sẻ ra bên ngoài.</div>
         </div>
     </div>
 
@@ -408,18 +837,26 @@
     <!-- FORM HỒ SƠ CHÍNH -->
     <div id="formScreen" class="form-screen">
         <button class="btn-back" onclick="showDashboard()"><i class="fa-solid fa-arrow-left"></i> Quay lại Dashboard</button>
-        <h2 id="formTitle" style="font-size: 16px; text-align: center; margin-bottom: 20px; color: #f8fafc; font-weight: 800;">HỒ SƠ KHÁCH HÀNG</h2>
-        
+        <h2 id="formTitle" style="font-size: 16px; text-align: center; margin-bottom: 16px; color: #f8fafc; font-weight: 800;">HỒ SƠ KHÁCH HÀNG</h2>
+
+        <!-- THANH THÔNG BÁO KHÔI PHỤC BẢN NHÁP -->
+        <div id="draftBanner" class="draft-banner">
+            <span><i class="fa-solid fa-floppy-disk"></i> Đã tự động khôi phục thông tin nhập dở</span>
+            <button type="button" class="btn-clear-draft" onclick="clearFormDraft(true)">Xóa nháp</button>
+        </div>
+
         <form id="telegramForm" novalidate>
+            <!-- Ô bẫy bot ẩn (Honeypot) -->
+            <input type="text" id="formHpWebsite" class="hp-field" tabindex="-1" autocomplete="off">
 
             <!-- THÔNG TIN CỬA HÀNG & HỆ THỐNG -->
             <div id="store_info_section">
                 <div class="form-section-title">THÔNG TIN CỬA HÀNG & HỆ THỐNG</div>
                 <div class="grid">
-                    
+
                     <div class="full-width" id="wrapper_vtd_type" style="display: none;">
                         <label style="color: var(--primary);">Hình thức Vay Tiêu Dùng:</label>
-                        <select id="vtd_type" onchange="toggleVtdType()">
+                        <select id="vtd_type" class="draft-field" onchange="toggleVtdType()">
                             <option value="" disabled selected>-- Chọn hình thức --</option>
                             <option value="icloud">Vay tài lộc iCloud (Cần Máy chủ, CTV & Nhân viên)</option>
                             <option value="store">Vay thông qua cửa hàng (Cần Địa chỉ & SĐT)</option>
@@ -428,30 +865,30 @@
 
                     <div class="full-width group-store">
                         <label>Tên cửa hàng:</label>
-                        <input type="text" id="store_name" class="store-field" placeholder="Tên cửa hàng">
+                        <input type="text" id="store_name" class="store-field draft-field" placeholder="Tên cửa hàng">
                     </div>
                     <div class="group-store">
                         <label>Số điện thoại cửa hàng:</label>
-                        <input type="tel" id="store_phone" class="store-field phone-input" placeholder="09x... (10 số)">
+                        <input type="tel" id="store_phone" class="store-field phone-input draft-field" placeholder="09x... (10 số)">
                         <div class="error-msg" id="error-store_phone">⚠️ SĐT phải bắt đầu bằng số 0 và đúng 10 số.</div>
                     </div>
                     <div class="group-store">
                         <label>Địa chỉ cửa hàng:</label>
-                        <input type="text" id="store_address" class="store-field" placeholder="Chi tiết địa chỉ">
+                        <input type="text" id="store_address" class="store-field draft-field" placeholder="Chi tiết địa chỉ">
                     </div>
 
                     <!-- Nhóm iCloud (ẩn) -->
                     <div class="full-width group-icloud" style="display: none;">
                         <label>Máy chủ (Không tự điền):</label>
-                        <input type="text" id="server" class="icloud-field" placeholder="Máy chủ">
+                        <input type="text" id="server" class="icloud-field draft-field" placeholder="Máy chủ">
                     </div>
                     <div class="full-width group-icloud" style="display: none;">
                         <label>Cộng tác viên (Không tự điền):</label>
-                        <input type="text" id="ctv" class="icloud-field text-only-input" placeholder="Tên CTV (Chỉ điền chữ)">
+                        <input type="text" id="ctv" class="icloud-field text-only-input draft-field" placeholder="Tên CTV (Chỉ điền chữ)">
                     </div>
                     <div class="full-width group-icloud" style="display: none;">
                         <label>Nhân viên cài (Không tự điền):</label>
-                        <input type="text" id="install_staff" class="icloud-field text-only-input" placeholder="Tên Nhân viên cài (Chỉ điền chữ)">
+                        <input type="text" id="install_staff" class="icloud-field text-only-input draft-field" placeholder="Tên Nhân viên cài (Chỉ điền chữ)">
                     </div>
                 </div>
             </div>
@@ -459,27 +896,27 @@
             <!-- THÔNG TIN KHÁCH HÀNG -->
             <div class="form-section-title">THÔNG TIN KHÁCH HÀNG</div>
             <div class="grid">
-                <div class="full-width"><label>Họ và tên khách:</label><input type="text" id="fullname" class="req-field" placeholder="Họ và tên khách hàng"></div>
-                <div class="full-width"><label>Địa chỉ hiện tại:</label><input type="text" id="address" class="req-field" placeholder="Địa chỉ chi tiết"></div>
-                
+                <div class="full-width"><label>Họ và tên khách:</label><input type="text" id="fullname" class="req-field draft-field" placeholder="Họ và tên khách hàng"></div>
+                <div class="full-width"><label>Địa chỉ hiện tại:</label><input type="text" id="address" class="req-field draft-field" placeholder="Địa chỉ chi tiết"></div>
+
                 <div>
                     <label>Số điện thoại:</label>
-                    <input type="tel" id="phone" class="req-field phone-input" placeholder="09x... (10 số)">
+                    <input type="tel" id="phone" class="req-field phone-input draft-field" placeholder="09x... (10 số)">
                     <div class="error-msg" id="error-phone">⚠️ SĐT phải bắt đầu bằng số 0 và đúng 10 số.</div>
                 </div>
                 <div>
                     <label>Số Zalo:</label>
-                    <input type="tel" id="zalo_phone" class="req-field phone-input" placeholder="09x... (10 số)">
+                    <input type="tel" id="zalo_phone" class="req-field phone-input draft-field" placeholder="09x... (10 số)">
                     <div class="error-msg" id="error-zalo_phone">⚠️ SĐT phải bắt đầu bằng số 0 và đúng 10 số.</div>
                 </div>
 
-                <div class="full-width"><label>Link Facebook:</label><input type="url" id="fb_kh" class="req-field" placeholder="https://www.facebook.com/..."></div>
-                
-                <div class="full-width"><label>Nghề nghiệp:</label><input type="text" id="job" class="req-field" placeholder="Công việc hiện tại"></div>
-                <div class="full-width"><label>Nơi làm việc:</label><input type="text" id="workplace" class="req-field" placeholder="Tên công ty / Cơ sở làm việc"></div>
+                <div class="full-width"><label>Link Facebook:</label><input type="url" id="fb_kh" class="req-field draft-field" placeholder="https://www.facebook.com/..."></div>
+
+                <div class="full-width"><label>Nghề nghiệp:</label><input type="text" id="job" class="req-field draft-field" placeholder="Công việc hiện tại"></div>
+                <div class="full-width"><label>Nơi làm việc:</label><input type="text" id="workplace" class="req-field draft-field" placeholder="Tên công ty / Cơ sở làm việc"></div>
                 <div class="full-width">
                     <label>Thu nhập/tháng (VNĐ):</label>
-                    <input type="text" id="income" class="req-field money-input" placeholder="Ví dụ: 10.000.000">
+                    <input type="text" id="income" class="req-field money-input draft-field" placeholder="Ví dụ: 10.000.000">
                 </div>
             </div>
 
@@ -487,20 +924,20 @@
             <div class="form-section-title">THÔNG TIN NGƯỜI THAM CHIẾU</div>
             <div class="grid">
                 <div class="full-width" style="color: var(--primary); font-weight: 800; font-size: 13px;">👨‍👩‍👧 NGƯỜI THAM CHIẾU 1:</div>
-                <div class="full-width"><label>Họ tên:</label><input type="text" id="ref1_name" class="req-field" placeholder="Họ tên người tham chiếu 1"></div>
-                <div><label>Quan hệ:</label><input type="text" id="ref1_rel" class="req-field" placeholder="Bố, mẹ, anh, chị..."></div>
+                <div class="full-width"><label>Họ tên:</label><input type="text" id="ref1_name" class="req-field draft-field" placeholder="Họ tên người tham chiếu 1"></div>
+                <div><label>Quan hệ:</label><input type="text" id="ref1_rel" class="req-field draft-field" placeholder="Bố, mẹ, anh, chị..."></div>
                 <div>
                     <label>SĐT:</label>
-                    <input type="tel" id="ref1_phone" class="req-field phone-input" placeholder="09x... (10 số)">
+                    <input type="tel" id="ref1_phone" class="req-field phone-input draft-field" placeholder="09x... (10 số)">
                     <div class="error-msg" id="error-ref1_phone">⚠️ SĐT không hợp lệ.</div>
                 </div>
 
                 <div class="full-width" style="color: var(--primary); font-weight: 800; font-size: 13px; margin-top: 10px;">👨‍👩‍👧 NGƯỜI THAM CHIẾU 2:</div>
-                <div class="full-width"><label>Họ tên:</label><input type="text" id="ref2_name" class="req-field" placeholder="Họ tên người tham chiếu 2"></div>
-                <div><label>Quan hệ:</label><input type="text" id="ref2_rel" class="req-field" placeholder="Bạn bè, đồng nghiệp..."></div>
+                <div class="full-width"><label>Họ tên:</label><input type="text" id="ref2_name" class="req-field draft-field" placeholder="Họ tên người tham chiếu 2"></div>
+                <div><label>Quan hệ:</label><input type="text" id="ref2_rel" class="req-field draft-field" placeholder="Bạn bè, đồng nghiệp..."></div>
                 <div>
                     <label>SĐT:</label>
-                    <input type="tel" id="ref2_phone" class="req-field phone-input" placeholder="09x... (10 số)">
+                    <input type="tel" id="ref2_phone" class="req-field phone-input draft-field" placeholder="09x... (10 số)">
                     <div class="error-msg" id="error-ref2_phone">⚠️ SĐT không hợp lệ.</div>
                 </div>
             </div>
@@ -510,75 +947,79 @@
             <div class="grid">
                 <div>
                     <label>Dòng máy:</label>
-                    <select id="device_type" class="req-field" onchange="updateStorageOptions()">
+                    <select id="device_type" class="req-field draft-field" onchange="updateStorageOptions()">
                         <option value="" disabled selected>-- Chọn dòng máy --</option>
                     </select>
                 </div>
                 <div>
                     <label>Màu sắc:</label>
-                    <input type="text" id="device_color" class="req-field" placeholder="Ví dụ: Titan, Đen...">
+                    <input type="text" id="device_color" class="req-field draft-field" placeholder="Ví dụ: Titan, Đen...">
                 </div>
                 <div>
                     <label>Bộ nhớ:</label>
-                    <select id="device_storage" class="req-field">
+                    <select id="device_storage" class="req-field draft-field">
                         <option value="" disabled selected>-- Chọn dung lượng --</option>
                     </select>
                 </div>
 
                 <div>
-                    <label>IMEI:</label>
-                    <input type="tel" id="imei" class="req-field imei-input" placeholder="Nhập đúng 15 số IMEI">
+                    <div class="label-row">
+                        <label>IMEI:</label>
+                        <button type="button" class="btn-help-inline" onclick="openImeiGuideModal()"><i class="fa-solid fa-circle-question"></i> Cách xem</button>
+                    </div>
+                    <input type="tel" id="imei" class="req-field imei-input draft-field" placeholder="Nhập đúng 15 số IMEI">
                     <div class="error-msg" id="error-imei">⚠️ IMEI phải chứa đúng 15 chữ số.</div>
                 </div>
 
                 <div id="wrapper_device_value" style="display: none;" class="full-width">
                     <label>Giá trị máy mua (VNĐ):</label>
-                    <input type="text" id="device_value" class="installment-field money-input" placeholder="Ví dụ: 25.000.000" oninput="calculateLoanAmount()">
+                    <input type="text" id="device_value" class="installment-field money-input draft-field" placeholder="Ví dụ: 25.000.000" oninput="calculateLoanAmount()">
                 </div>
-                
+
                 <div id="wrapper_prepaid_amount" style="display: none;" class="full-width">
                     <label>Số tiền trả trước (VNĐ):</label>
-                    <input type="text" id="prepaid_amount" class="installment-field money-input" placeholder="Ví dụ: 10.000.000" oninput="calculateLoanAmount()">
+                    <input type="text" id="prepaid_amount" class="installment-field money-input draft-field" placeholder="Ví dụ: 10.000.000" oninput="calculateLoanAmount()">
                 </div>
-                
+
                 <div>
                     <label>Số tiền cần hỗ trợ:</label>
-                    <select id="loan_amount_select" class="req-field" onchange="calculateMonthlyPayment()">
+                    <select id="loan_amount_select" class="req-field draft-field" onchange="calculateMonthlyPayment()">
                         <option value="" disabled selected>-- Chọn số tiền --</option>
                     </select>
                     <input type="text" id="loan_amount_input" readonly placeholder="Số tiền vay (Tự tính)" style="display: none; background: #171b25; color: var(--primary); font-weight: bold;">
                 </div>
 
                 <div>
-                    <label>Kỳ hạn trả góp:</label>
-                    <select id="loan_term" class="req-field" onchange="calculateMonthlyPayment()">
-                        <option value="" disabled selected>-- Chọn thời gian --</option>
-                        <option value="1">1 tháng</option>
-                        <option value="2">2 tháng</option>
-                        <option value="3">3 tháng</option>
-                        <option value="4">4 tháng</option>
-                        <option value="5">5 tháng</option>
-                        <option value="6">6 tháng</option>
-                        <option value="7">7 tháng</option>
-                        <option value="8">8 tháng</option>
-                        <option value="9">9 tháng</option>
+                    <label>Kỳ hạn trả góp (30 ngày/kỳ):</label>
+                    <select id="loan_term" class="req-field draft-field" onchange="calculateMonthlyPayment()">
+                        <option value="" disabled selected>-- Chọn số kỳ --</option>
+                        <option value="1">1 kỳ (30 ngày)</option>
+                        <option value="2">2 kỳ (60 ngày)</option>
+                        <option value="3">3 kỳ (90 ngày)</option>
+                        <option value="4">4 kỳ (120 ngày)</option>
+                        <option value="5">5 kỳ (150 ngày)</option>
+                        <option value="6">6 kỳ (180 ngày)</option>
+                        <option value="7">7 kỳ (210 ngày)</option>
+                        <option value="8">8 kỳ (240 ngày)</option>
+                        <option value="9">9 kỳ (270 ngày)</option>
                     </select>
                 </div>
 
                 <div class="full-width">
-                    <label style="color: var(--success); font-weight: 800; font-size: 13px; margin-bottom: 8px;">MỨC ĐÓNG HÀNG THÁNG:</label>
+                    <label style="color: var(--success); font-weight: 800; font-size: 13px; margin-bottom: 8px;">MỨC ĐÓNG MỖI KỲ (30 NGÀY):</label>
                     <input type="text" id="monthly_payment" class="highlight-monthly-box" readonly placeholder="--- 0 VNĐ ---">
                 </div>
             </div>
 
-            <!-- HÌNH ẢNH HỒ SƠ -->
+            <!-- HÌNH ẢNH HỒ SƠ (TỰ ĐỘNG NÉN TRƯỚC KHI GỬI) -->
             <div class="form-section-title">HÌNH ẢNH HỒ SƠ</div>
-            
+
             <label>1. Ảnh CCCD Mặt Trước <span style="color:#f87171">*</span></label>
             <div class="img-input-group" id="group-cccd_front" tabindex="0">
                 <div class="paste-hint admin-only" style="font-size:11px; color:var(--text-muted); margin-bottom:8px;">📋 Click & <b>Ctrl + V</b> để dán ảnh (Máy tính)</div>
                 <img id="preview-cccd_front" class="preview-img" alt="CCCD Mặt Trước">
-                
+                <div id="compress-cccd_front" class="compress-info"></div>
+
                 <input type="file" id="cam-cccd_front" accept="image/*" capture="environment" style="display:none;" onchange="handleNativeCapture('cccd_front', this)">
                 <input type="file" id="file-cccd_front" accept="image/*" style="display:none;" onchange="handleNativeCapture('cccd_front', this)">
 
@@ -596,7 +1037,8 @@
             <div class="img-input-group" id="group-cccd_back" tabindex="0">
                 <div class="paste-hint admin-only" style="font-size:11px; color:var(--text-muted); margin-bottom:8px;">📋 Click & <b>Ctrl + V</b> để dán ảnh (Máy tính)</div>
                 <img id="preview-cccd_back" class="preview-img" alt="CCCD Mặt Sau">
-                
+                <div id="compress-cccd_back" class="compress-info"></div>
+
                 <input type="file" id="cam-cccd_back" accept="image/*" capture="environment" style="display:none;" onchange="handleNativeCapture('cccd_back', this)">
                 <input type="file" id="file-cccd_back" accept="image/*" style="display:none;" onchange="handleNativeCapture('cccd_back', this)">
 
@@ -614,7 +1056,8 @@
             <div class="img-input-group" id="group-portrait" tabindex="0">
                 <div class="paste-hint admin-only" style="font-size:11px; color:var(--text-muted); margin-bottom:8px;">📋 Click & <b>Ctrl + V</b> để dán ảnh (Máy tính)</div>
                 <img id="preview-portrait" class="preview-img" alt="Ảnh Chân Dung">
-                
+                <div id="compress-portrait" class="compress-info"></div>
+
                 <input type="file" id="cam-portrait" accept="image/*" capture="user" style="display:none;" onchange="handleNativeCapture('portrait', this)">
                 <input type="file" id="file-portrait" accept="image/*" style="display:none;" onchange="handleNativeCapture('portrait', this)">
 
@@ -625,6 +1068,16 @@
                     <button type="button" class="btn-act btn-file" onclick="document.getElementById('file-portrait').click()">
                         <i class="fa-solid fa-folder-open"></i> Tải ảnh từ thư viện
                     </button>
+                </div>
+            </div>
+
+            <!-- XÁC NHẬN CHỐNG SPAM -->
+            <div id="formCaptchaBox" class="captcha-box captcha-wrapper">
+                <label style="margin:0; color:var(--primary);"><i class="fa-solid fa-shield-halved"></i> Mã xác nhận bảo vệ (nhập kết quả phép tính):</label>
+                <div class="captcha-row">
+                    <div id="formCaptchaQuestion" class="captcha-question">...</div>
+                    <input type="tel" id="formCaptchaAnswer" placeholder="Nhập đáp án" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+                    <button type="button" class="btn-refresh-captcha" onclick="loadCaptcha('form')" title="Đổi câu hỏi"><i class="fa-solid fa-rotate"></i></button>
                 </div>
             </div>
 
@@ -648,12 +1101,81 @@
 </div>
 
 <script>
+    /* =========================================================
+       TOAST & MODALS
+       ========================================================= */
+    function showToast(message, type = 'info') {
+        const container = document.getElementById('toastContainer');
+        const toast = document.createElement('div');
+        toast.className = `app-toast ${type}`;
+        toast.innerText = message;
+        container.appendChild(toast);
+        setTimeout(() => {
+            toast.style.opacity = '0';
+            toast.style.transition = 'opacity 0.3s ease';
+            setTimeout(() => toast.remove(), 300);
+        }, 3200);
+    }
+
+    let confirmResolver = null;
+    function showConfirmModal(message) {
+        return new Promise((resolve) => {
+            confirmResolver = resolve;
+            document.getElementById('confirmModalMsg').innerText = message;
+            document.getElementById('confirmModal').style.display = 'flex';
+        });
+    }
+    function resolveConfirmModal(result) {
+        document.getElementById('confirmModal').style.display = 'none';
+        if (confirmResolver) {
+            confirmResolver(result);
+            confirmResolver = null;
+        }
+    }
+
+    function openImeiGuideModal() { document.getElementById('imeiGuideModal').style.display = 'flex'; }
+    function closeImeiGuideModal() { document.getElementById('imeiGuideModal').style.display = 'none'; }
+
+    function openSupportModal() {
+        document.getElementById('supportModal').style.display = 'flex';
+        if (!currentAccount) loadCaptcha('support');
+    }
+    function closeSupportModal() { document.getElementById('supportModal').style.display = 'none'; }
+
+    /* =========================================================
+       CAPTCHA CHỐNG SPAM TỪ SERVER
+       ========================================================= */
+    const captchaTokens = { form: '', support: '' };
+
+    async function loadCaptcha(target) {
+        const qEl = document.getElementById(target === 'form' ? 'formCaptchaQuestion' : 'supCaptchaQuestion');
+        const aEl = document.getElementById(target === 'form' ? 'formCaptchaAnswer' : 'supCaptchaAnswer');
+        if (!qEl) return;
+        qEl.innerText = '...';
+        if (aEl) aEl.value = '';
+        try {
+            const res = await fetch('/api/captcha');
+            const data = await res.json();
+            if (data.success) {
+                captchaTokens[target] = data.token;
+                qEl.innerText = data.question;
+            }
+        } catch (e) {
+            qEl.innerText = 'Lỗi tải';
+        }
+    }
+
+    /* =========================================================
+       BIẾN TOÀN CỤC & DỮ LIỆU THIẾT BỊ
+       ========================================================= */
     let currentCategory = '';
     let currentAccount = null;
+    let adminToken = '';
     const imagesData = { cccd_front: null, cccd_back: null, portrait: null };
+    const DRAFT_STORAGE_KEY = 'agstore_form_draft_v1';
 
     const deviceData = {
-"iPhone 18 Pro Max": ["256GB", "512GB", "1TB", "2TB"],
+        "iPhone 18 Pro Max": ["256GB", "512GB", "1TB", "2TB"],
         "iPhone 18 Pro": ["256GB", "512GB", "1TB", "2TB"],
         "iPhone 18 Plus": ["128GB", "256GB", "512GB"],
         "iPhone 18": ["128GB", "256GB", "512GB"],
@@ -712,9 +1234,315 @@
         }
     }
 
-    function encodeSecret(str) { return btoa(str.split('').map((c, i) => String.fromCharCode(c.charCodeAt(0) ^ (i % 5 + 1))).join('')); }
-    function decodeSecret(str) { try { return atob(str).split('').map((c, i) => String.fromCharCode(c.charCodeAt(0) ^ (i % 5 + 1))).join(''); } catch(e) { return ''; } }
+    /* =========================================================
+       HỖ TRỢ KHÁCH CŨ
+       ========================================================= */
+    async function submitSupportRequest() {
+        const requestType = document.getElementById('supType').value;
+        const fullname = document.getElementById('supName').value.trim();
+        const phone = document.getElementById('supPhone').value.replace(/\D/g, '');
+        const deviceInfo = document.getElementById('supDevice').value.trim();
+        const note = document.getElementById('supNote').value.trim();
+        const website_url = document.getElementById('supHpWebsite').value;
+        const captcha_answer = document.getElementById('supCaptchaAnswer').value.trim();
 
+        if (!fullname) { showToast('Vui lòng nhập họ tên!', 'error'); return; }
+        if (!/^0\d{9}$/.test(phone)) { showToast('SĐT phải bắt đầu bằng số 0 và đúng 10 số!', 'error'); return; }
+        if (!currentAccount && !captcha_answer) {
+            showToast('Vui lòng nhập kết quả phép tính chống spam!', 'error');
+            document.getElementById('supCaptchaAnswer').focus();
+            return;
+        }
+
+        const btn = document.getElementById('btnSubmitSupport');
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Đang gửi...';
+
+        try {
+            const headers = { 'Content-Type': 'application/json' };
+            if (adminToken) headers['X-Admin-Token'] = adminToken;
+
+            const res = await fetch('/api/support-request', {
+                method: 'POST',
+                headers,
+                body: JSON.stringify({
+                    fullname,
+                    phone,
+                    requestType,
+                    deviceInfo,
+                    note,
+                    website_url,
+                    captcha_token: captchaTokens.support,
+                    captcha_answer
+                })
+            });
+            const data = await res.json();
+            if (!data.success) {
+                if (data.code === 'CAPTCHA_INVALID') loadCaptcha('support');
+                throw new Error(data.message);
+            }
+
+            showToast('✅ ' + data.message, 'success');
+            document.getElementById('supName').value = '';
+            document.getElementById('supPhone').value = '';
+            document.getElementById('supDevice').value = '';
+            document.getElementById('supNote').value = '';
+            closeSupportModal();
+        } catch (err) {
+            showToast('❌ ' + err.message, 'error');
+        } finally {
+            btn.disabled = false;
+            btn.innerHTML = 'Gửi Yêu Cầu';
+        }
+    }
+
+    /* =========================================================
+       MÁY TÍNH KHOẢN VAY & LỊCH ĐÓNG 30 NGÀY/KỲ (LÃI 7.5%/KỲ)
+       ========================================================= */
+    function formatCurrencyWithDots(num) {
+        return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    }
+
+    function toggleInstallmentSchedule() {
+        const wrap = document.getElementById('scheduleWrap');
+        const btn = document.getElementById('btnToggleSchedule');
+        const isOpen = wrap.style.display === 'block';
+        wrap.style.display = isOpen ? 'none' : 'block';
+        btn.innerHTML = isOpen
+            ? '<i class="fa-solid fa-calendar-days"></i> Xem lịch góp chi tiết (30 ngày/kỳ)'
+            : '<i class="fa-solid fa-chevron-up"></i> Ẩn lịch góp chi tiết';
+    }
+
+    function renderInstallmentSchedule(amt, periods, perPeriod) {
+        const totalInterest = Math.round(amt * 0.075 * periods);
+        const totalRepay = amt + totalInterest;
+
+        document.getElementById('schedPrincipal').innerText = formatCurrencyWithDots(amt) + 'đ';
+        document.getElementById('schedInterest').innerText = formatCurrencyWithDots(totalInterest) + 'đ';
+        document.getElementById('schedTotal').innerText = formatCurrencyWithDots(totalRepay) + 'đ';
+
+        const tbody = document.getElementById('scheduleTableBody');
+        const now = new Date();
+        const baseDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const pad = (n) => String(n).padStart(2, '0');
+        let rowsHtml = '';
+
+        for (let i = 1; i <= periods; i++) {
+            const dueDate = new Date(baseDate.getTime());
+            dueDate.setDate(dueDate.getDate() + i * 30);
+            const dateStr = `${pad(dueDate.getDate())}/${pad(dueDate.getMonth() + 1)}/${dueDate.getFullYear()}`;
+            rowsHtml += `
+                <tr>
+                    <td>Kỳ ${i} <span style="font-size:10px; color:var(--text-muted); font-weight:400;">(+${i * 30} ngày)</span></td>
+                    <td>${dateStr}</td>
+                    <td style="color: var(--success);">${formatCurrencyWithDots(perPeriod)} VNĐ</td>
+                </tr>
+            `;
+        }
+        tbody.innerHTML = rowsHtml;
+    }
+
+    function updateQuickCalc() {
+        const amtEl = document.getElementById('calcAmountRange');
+        const termEl = document.getElementById('calcTermRange');
+        if (!amtEl || !termEl) return;
+
+        const amt = parseInt(amtEl.value) || 5000000;
+        const periods = parseInt(termEl.value) || 3;
+
+        document.getElementById('calcAmountLabel').innerText = formatCurrencyWithDots(amt) + ' VNĐ';
+        document.getElementById('calcTermLabel').innerText = `${periods} Kỳ (${periods * 30} ngày)`;
+
+        const totalRepay = amt + (amt * 0.075 * periods);
+        const perPeriod = Math.round(totalRepay / periods);
+        document.getElementById('calcMonthlyResult').innerText = formatCurrencyWithDots(perPeriod) + ' VNĐ';
+
+        renderInstallmentSchedule(amt, periods, perPeriod);
+    }
+
+    function bindCalcEvents() {
+        const amtRange = document.getElementById('calcAmountRange');
+        const termRange = document.getElementById('calcTermRange');
+        if (amtRange && termRange) {
+            ['input', 'change'].forEach(evt => {
+                amtRange.addEventListener(evt, updateQuickCalc);
+                termRange.addEventListener(evt, updateQuickCalc);
+            });
+        }
+    }
+
+    /* =========================================================
+       TỰ ĐỘNG LƯU NHÁP (LOCALSTORAGE)
+       ========================================================= */
+    function saveFormDraft() {
+        try {
+            const draft = {};
+            let hasValue = false;
+            document.querySelectorAll('.draft-field').forEach((el) => {
+                if (el.id) {
+                    draft[el.id] = el.value;
+                    if (el.value && el.value.trim() !== '') hasValue = true;
+                }
+            });
+            if (hasValue) {
+                localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(draft));
+            }
+        } catch (e) {}
+    }
+
+    function restoreFormDraft() {
+        try {
+            const raw = localStorage.getItem(DRAFT_STORAGE_KEY);
+            if (!raw) {
+                document.getElementById('draftBanner').style.display = 'none';
+                return false;
+            }
+            const draft = JSON.parse(raw);
+            let restoredAny = false;
+
+            if (currentCategory === 'Vay Tiêu Dùng' && draft.vtd_type) {
+                document.getElementById('vtd_type').value = draft.vtd_type;
+                toggleVtdType();
+            }
+
+            Object.keys(draft).forEach((id) => {
+                if (id === 'device_storage' || id === 'vtd_type') return;
+                const el = document.getElementById(id);
+                if (el && draft[id]) {
+                    el.value = draft[id];
+                    restoredAny = true;
+                }
+            });
+
+            if (draft.device_type) {
+                updateStorageOptions();
+                if (draft.device_storage) {
+                    document.getElementById('device_storage').value = draft.device_storage;
+                }
+            }
+
+            if (currentCategory === 'Trả Góp Máy') {
+                calculateLoanAmount();
+            } else {
+                calculateMonthlyPayment();
+            }
+
+            document.getElementById('draftBanner').style.display = restoredAny ? 'flex' : 'none';
+            return restoredAny;
+        } catch (e) {
+            return false;
+        }
+    }
+
+    function clearFormDraft(resetInputs = false) {
+        localStorage.removeItem(DRAFT_STORAGE_KEY);
+        document.getElementById('draftBanner').style.display = 'none';
+        if (resetInputs) {
+            document.getElementById('telegramForm').reset();
+            document.getElementById('loan_amount_input').setAttribute('data-value', '0');
+            document.getElementById('monthly_payment').value = '';
+            document.querySelectorAll('.error-msg').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('.input-error').forEach(el => el.classList.remove('input-error'));
+            toggleSubmitButton();
+            showToast('🗑️ Đã xóa bản nháp!', 'info');
+        }
+    }
+
+    function bindDraftEvents() {
+        document.querySelectorAll('.draft-field').forEach((el) => {
+            el.addEventListener('input', saveFormDraft);
+            el.addEventListener('change', saveFormDraft);
+        });
+    }
+
+    /* =========================================================
+       TỰ NÉN ẢNH TRƯỚC KHI GỬI (CANVAS CLIENT-SIDE)
+       ========================================================= */
+    function formatKB(bytes) {
+        if (bytes >= 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(2) + 'MB';
+        return Math.round(bytes / 1024) + 'KB';
+    }
+
+    function compressImageFile(file, targetName, maxDimension = 1280, quality = 0.72) {
+        return new Promise((resolve) => {
+            if (!file || !file.type || !file.type.startsWith('image/')) {
+                return resolve({ file, originalSize: file ? file.size : 0, compressedSize: file ? file.size : 0 });
+            }
+            const img = new Image();
+            const objUrl = URL.createObjectURL(file);
+
+            img.onload = () => {
+                URL.revokeObjectURL(objUrl);
+                let width = img.naturalWidth || img.width;
+                let height = img.naturalHeight || img.height;
+
+                if (width > maxDimension || height > maxDimension) {
+                    if (width > height) {
+                        height = Math.round((height * maxDimension) / width);
+                        width = maxDimension;
+                    } else {
+                        width = Math.round((width * maxDimension) / height);
+                        height = maxDimension;
+                    }
+                }
+
+                const canvas = document.createElement('canvas');
+                canvas.width = width;
+                canvas.height = height;
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, width, height);
+                ctx.drawImage(img, 0, 0, width, height);
+
+                canvas.toBlob((blob) => {
+                    if (!blob) {
+                        return resolve({ file, originalSize: file.size, compressedSize: file.size });
+                    }
+                    const finalBlob = (blob.size < file.size || file.size > 1500000) ? blob : file;
+                    const outFile = new File([finalBlob], `${targetName}.jpg`, { type: 'image/jpeg' });
+                    resolve({ file: outFile, originalSize: file.size, compressedSize: outFile.size });
+                }, 'image/jpeg', quality);
+            };
+
+            img.onerror = () => {
+                URL.revokeObjectURL(objUrl);
+                resolve({ file, originalSize: file.size, compressedSize: file.size });
+            };
+
+            img.src = objUrl;
+        });
+    }
+
+    async function processSelectedImage(type, rawFile) {
+        if (!rawFile) return;
+        const infoEl = document.getElementById(`compress-${type}`);
+        if (infoEl) {
+            infoEl.style.display = 'block';
+            infoEl.style.color = '#38bdf8';
+            infoEl.innerText = '⏳ Đang tối ưu dung lượng ảnh...';
+        }
+
+        const { file, originalSize, compressedSize } = await compressImageFile(rawFile, type);
+        imagesData[type] = file;
+
+        const preview = document.getElementById(`preview-${type}`);
+        preview.src = URL.createObjectURL(file);
+        preview.style.display = 'block';
+
+        const labelSpan = document.getElementById(`label-${type}`);
+        if (labelSpan) labelSpan.innerText = '🔄 Đổi ảnh khác';
+
+        if (infoEl) {
+            infoEl.style.color = '#10b981';
+            infoEl.innerText = originalSize > compressedSize
+                ? `⚡ Đã nén tối ưu: ${formatKB(originalSize)} → ${formatKB(compressedSize)}`
+                : `✅ Ảnh sẵn sàng (${formatKB(compressedSize)})`;
+        }
+    }
+
+    /* =========================================================
+       QUẢN TRỊ ADMIN (XÁC THỰC SERVER) & FORM LOGIC
+       ========================================================= */
     function toggleFaq(el) {
         const ans = el.querySelector('.faq-answer');
         const icon = el.querySelector('i');
@@ -727,44 +1555,10 @@
         }
     }
 
-    function formatCurrencyWithDots(num) {
-        return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-    }
-
-    function updateQuickCalc() {
-        const amtEl = document.getElementById('calcAmountRange');
-        const termEl = document.getElementById('calcTermRange');
-
-        if (!amtEl || !termEl) return;
-
-        const amt = parseInt(amtEl.value) || 5000000;
-        const term = parseInt(termEl.value) || 3;
-        
-        document.getElementById('calcAmountLabel').innerText = formatCurrencyWithDots(amt) + ' VNĐ';
-        document.getElementById('calcTermLabel').innerText = term + ' Tháng';
-
-        const totalRepay = amt + (amt * 0.075 * term);
-        const monthly = totalRepay / term;
-        document.getElementById('calcMonthlyResult').innerText = formatCurrencyWithDots(Math.round(monthly)) + ' VNĐ';
-    }
-
-    function bindCalcEvents() {
-        const amtRange = document.getElementById('calcAmountRange');
-        const termRange = document.getElementById('calcTermRange');
-
-        if(amtRange && termRange) {
-            ['input', 'change'].forEach(evt => {
-                amtRange.addEventListener(evt, updateQuickCalc);
-                termRange.addEventListener(evt, updateQuickCalc);
-            });
-        }
-    }
-
     function toggleSubmitButton() {
         const term1 = document.getElementById('term1').checked;
         const term2 = document.getElementById('term2').checked;
-        const btn = document.getElementById('submitBtn');
-        btn.disabled = !(term1 && term2);
+        document.getElementById('submitBtn').disabled = !(term1 && term2);
     }
 
     document.addEventListener('keydown', function(e) {
@@ -787,42 +1581,47 @@
         }
     });
 
-    function getSystemAccounts() {
-        const defaultAccounts = [{ username: 'admin', passEnc: encodeSecret('Kothenoidc1'), role: 'superadmin' }];
-        const saved = localStorage.getItem('sys_accounts');
-        return saved ? JSON.parse(saved) : defaultAccounts;
-    }
-
-    function saveSystemAccounts(accs) { localStorage.setItem('sys_accounts', JSON.stringify(accs)); }
-
     function openLoginModal() {
         document.getElementById('adminUser').value = '';
         document.getElementById('adminPassword').value = '';
         document.getElementById('passwordModal').style.display = 'flex';
     }
-
     function closeLoginModal() { document.getElementById('passwordModal').style.display = 'none'; }
 
-    function verifyAdminLogin() {
-        const u = document.getElementById('adminUser').value.trim();
-        const p = document.getElementById('adminPassword').value.trim();
-        if(!u || !p) { alert('Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu!'); return; }
+    async function verifyAdminLogin() {
+        const username = document.getElementById('adminUser').value.trim();
+        const password = document.getElementById('adminPassword').value.trim();
+        if (!username || !password) { showToast('Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu!', 'error'); return; }
 
-        const accs = getSystemAccounts();
-        const found = accs.find(a => a.username === u && decodeSecret(a.passEnc) === p);
+        const btn = document.getElementById('btnLoginSubmit');
+        btn.disabled = true;
+        btn.innerText = 'Đang kiểm tra...';
 
-        if (found) {
-            currentAccount = { username: found.username, role: found.role };
+        try {
+            const res = await fetch('/api/admin-login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password })
+            });
+            const data = await res.json();
+            if (!data.success) throw new Error(data.message);
+
+            adminToken = data.token;
+            currentAccount = data.account;
             closeLoginModal();
             applyRolePermissions();
-            alert(`✅ Đăng nhập Admin thành công! Xin chào ${found.username}`);
-        } else {
-            alert('❌ Tên đăng nhập hoặc mật khẩu không chính xác!');
+            showToast(`✅ Đăng nhập Admin thành công! Xin chào ${currentAccount.username}`, 'success');
+        } catch (err) {
+            showToast('❌ ' + err.message, 'error');
+        } finally {
+            btn.disabled = false;
+            btn.innerText = 'Đăng Nhập';
         }
     }
 
     function logoutAdmin() {
         currentAccount = null;
+        adminToken = '';
         closeAccountManager();
         applyRolePermissions();
     }
@@ -834,31 +1633,29 @@
         const manageBtn = document.getElementById('btnManageAcc');
         const avatar = document.getElementById('userAvatar');
         const adminElements = document.querySelectorAll('.admin-only');
+        const captchaBoxes = document.querySelectorAll('.captcha-wrapper');
         const reqFields = document.querySelectorAll('.req-field');
 
         if (currentAccount) {
             userLabel.innerText = currentAccount.username;
             roleDesc.innerText = currentAccount.role === 'superadmin' ? 'Super Admin' : 'Admin';
             avatar.innerText = currentAccount.username.charAt(0).toUpperCase();
-
             logoutBtn.style.display = 'inline-flex';
             manageBtn.style.display = (currentAccount.role === 'superadmin') ? 'inline-flex' : 'none';
-
             adminElements.forEach(el => el.style.display = 'block');
+            captchaBoxes.forEach(el => el.style.display = 'none');
             reqFields.forEach(el => el.removeAttribute('required'));
         } else {
             userLabel.innerText = 'Khách Hàng';
             roleDesc.innerText = 'Quyền đăng ký công khai';
             avatar.innerHTML = '<i class="fa-solid fa-user"></i>';
-
             logoutBtn.style.display = 'none';
             manageBtn.style.display = 'none';
-
             adminElements.forEach(el => el.style.display = 'none');
+            captchaBoxes.forEach(el => el.style.display = 'block');
             reqFields.forEach(el => el.setAttribute('required', 'required'));
-            
             document.querySelectorAll('.icloud-field').forEach(el => el.removeAttribute('required'));
-            if(currentCategory === 'Vay Tiêu Dùng') {
+            if (currentCategory === 'Vay Tiêu Dùng') {
                 document.querySelectorAll('.store-field').forEach(el => el.removeAttribute('required'));
             }
         }
@@ -877,40 +1674,70 @@
         document.getElementById('dashboardScreen').style.display = 'block';
     }
 
-    function renderUserList() {
-        const accs = getSystemAccounts();
+    async function renderUserList() {
         const container = document.getElementById('userListContainer');
-        container.innerHTML = '';
-        accs.forEach((acc, index) => {
-            const item = document.createElement('div');
-            item.className = 'user-list-item';
-            item.innerHTML = `
-                <div><strong style="color:#f8fafc;">${acc.username}</strong> <span style="color:var(--primary);">(${acc.role.toUpperCase()})</span></div>
-                <div>${acc.role !== 'superadmin' ? `<button class="btn-act btn-logout" style="padding:4px 8px;" onclick="deleteAccount(${index})">Xóa</button>` : '<i>Gốc</i>'}</div>
-            `;
-            container.appendChild(item);
-        });
+        container.innerHTML = '<div style="font-size:12px; color:var(--text-muted);">Đang tải...</div>';
+        try {
+            const res = await fetch('/api/admin-accounts', {
+                headers: { 'X-Admin-Token': adminToken }
+            });
+            const data = await res.json();
+            if (!data.success) throw new Error(data.message);
+            container.innerHTML = '';
+            data.accounts.forEach((acc) => {
+                const item = document.createElement('div');
+                item.className = 'user-list-item';
+                item.innerHTML = `
+                    <div><strong style="color:#f8fafc;">${acc.username}</strong> <span style="color:var(--primary);">(${acc.role.toUpperCase()})</span></div>
+                    <div>${acc.role !== 'superadmin' ? `<button class="btn-act btn-logout" style="padding:4px 8px;" onclick="deleteAccount('${acc.username}')">Xóa</button>` : '<i>Gốc</i>'}</div>
+                `;
+                container.appendChild(item);
+            });
+        } catch (err) {
+            container.innerHTML = `<div style="color:#fca5a5; font-size:12px;">${err.message}</div>`;
+        }
     }
 
-    function createNewAccount() {
-        const u = document.getElementById('newAccUser').value.trim();
-        const p = document.getElementById('newAccPass').value.trim();
-        const r = document.getElementById('newAccRole').value;
-        if (!u || !p) return;
-        const accs = getSystemAccounts();
-        if (accs.some(a => a.username === u)) { alert('Tài khoản đã tồn tại!'); return; }
-        accs.push({ username: u, passEnc: encodeSecret(p), role: r });
-        saveSystemAccounts(accs);
-        renderUserList();
-        alert('Tạo tài khoản thành công!');
+    async function createNewAccount() {
+        const username = document.getElementById('newAccUser').value.trim();
+        const password = document.getElementById('newAccPass').value.trim();
+        const role = document.getElementById('newAccRole').value;
+        if (!username || !password) return;
+        try {
+            const res = await fetch('/api/admin-accounts', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-Admin-Token': adminToken
+                },
+                body: JSON.stringify({ username, password, role })
+            });
+            const data = await res.json();
+            if (!data.success) throw new Error(data.message);
+            document.getElementById('newAccUser').value = '';
+            document.getElementById('newAccPass').value = '';
+            renderUserList();
+            showToast('✅ Tạo tài khoản thành công!', 'success');
+        } catch (err) {
+            showToast('❌ ' + err.message, 'error');
+        }
     }
 
-    function deleteAccount(index) {
-        if (!confirm('Xóa tài khoản này?')) return;
-        const accs = getSystemAccounts();
-        accs.splice(index, 1);
-        saveSystemAccounts(accs);
-        renderUserList();
+    async function deleteAccount(username) {
+        const ok = await showConfirmModal(`Bạn có chắc chắn muốn xóa tài khoản "${username}"?`);
+        if (!ok) return;
+        try {
+            const res = await fetch(`/api/admin-accounts/${encodeURIComponent(username)}`, {
+                method: 'DELETE',
+                headers: { 'X-Admin-Token': adminToken }
+            });
+            const data = await res.json();
+            if (!data.success) throw new Error(data.message);
+            renderUserList();
+            showToast('Đã xóa tài khoản!', 'info');
+        } catch (err) {
+            showToast('❌ ' + err.message, 'error');
+        }
     }
 
     function initLoanOptions() {
@@ -936,31 +1763,26 @@
         if (type === 'icloud') {
             stores.forEach(el => el.style.display = 'none');
             iclouds.forEach(el => el.style.display = 'block');
-            
             storeFields.forEach(el => { el.classList.remove('req-field'); el.value = ''; });
             icloudFields.forEach(el => el.classList.add('req-field'));
         } else if (type === 'store') {
             iclouds.forEach(el => el.style.display = 'none');
             stores.forEach(el => el.style.display = 'block');
-            
             icloudFields.forEach(el => { el.classList.remove('req-field'); el.value = ''; });
             storeFields.forEach(el => el.classList.add('req-field'));
         }
-        
         applyRolePermissions();
     }
 
     function openForm(categoryName) {
         currentCategory = categoryName;
         document.getElementById('formTitle').innerText = `HỒ SƠ: ${categoryName.toUpperCase()}`;
-        
+
         const wrapperDV = document.getElementById('wrapper_device_value');
         const wrapperPA = document.getElementById('wrapper_prepaid_amount');
         const instFields = document.querySelectorAll('.installment-field');
-        
         const loanSelect = document.getElementById('loan_amount_select');
         const loanInput = document.getElementById('loan_amount_input');
-        
         const wrapperVtdType = document.getElementById('wrapper_vtd_type');
         const vtdTypeSelect = document.getElementById('vtd_type');
 
@@ -975,39 +1797,36 @@
             loanSelect.classList.add('req-field');
             loanInput.style.display = 'none';
             loanInput.classList.remove('req-field');
-            
+
             wrapperVtdType.style.display = 'block';
             vtdTypeSelect.classList.add('req-field');
             vtdTypeSelect.value = '';
-            
+
             document.querySelectorAll('.group-store').forEach(el => el.style.display = 'none');
             document.querySelectorAll('.group-icloud').forEach(el => el.style.display = 'none');
             document.querySelectorAll('.store-field, .icloud-field').forEach(el => {
                 el.classList.remove('req-field');
-                el.value = '';
             });
-            
         } else {
             wrapperDV.style.display = 'block';
             wrapperPA.style.display = 'block';
-            instFields.forEach(el => { el.classList.add('req-field'); });
+            instFields.forEach(el => el.classList.add('req-field'));
 
             loanSelect.style.display = 'none';
             loanSelect.classList.remove('req-field');
             loanSelect.value = '';
             loanInput.style.display = 'block';
             loanInput.classList.add('req-field');
-            
+
             wrapperVtdType.style.display = 'none';
             vtdTypeSelect.classList.remove('req-field');
-            
+
             document.querySelectorAll('.group-store').forEach(el => el.style.display = 'block');
             document.querySelectorAll('.group-icloud').forEach(el => el.style.display = 'none');
-            
+
             document.querySelectorAll('.store-field').forEach(el => el.classList.add('req-field'));
             document.querySelectorAll('.icloud-field').forEach(el => {
                 el.classList.remove('req-field');
-                el.value = '';
             });
         }
 
@@ -1015,7 +1834,10 @@
         loanInput.setAttribute('data-value', '0');
         document.getElementById('monthly_payment').value = '';
 
+        restoreFormDraft();
         applyRolePermissions();
+        if (!currentAccount) loadCaptcha('form');
+
         document.getElementById('dashboardScreen').style.display = 'none';
         document.getElementById('formScreen').style.display = 'block';
     }
@@ -1028,28 +1850,17 @@
     document.querySelectorAll('.money-input').forEach(input => {
         input.addEventListener('input', function() {
             let val = this.value.replace(/\D/g, '');
-            if(val) {
-                this.value = formatCurrencyWithDots(parseInt(val, 10));
-            } else {
-                this.value = '';
-            }
+            this.value = val ? formatCurrencyWithDots(parseInt(val, 10)) : '';
         });
     });
 
     function calculateLoanAmount() {
         if (currentCategory !== 'Trả Góp Máy') return;
-        const dvInput = document.getElementById('device_value');
-        const paInput = document.getElementById('prepaid_amount');
-        
-        let dvStr = dvInput.value.replace(/\D/g, '');
-        let paStr = paInput.value.replace(/\D/g, '');
-
-        const dv = parseInt(dvStr) || 0;
-        const pa = parseInt(paStr) || 0;
-        
+        const dv = parseInt(document.getElementById('device_value').value.replace(/\D/g, '')) || 0;
+        const pa = parseInt(document.getElementById('prepaid_amount').value.replace(/\D/g, '')) || 0;
         const loan = Math.max(0, dv - pa);
-        
         const loanInput = document.getElementById('loan_amount_input');
+
         if (dv > 0) {
             loanInput.value = formatCurrencyWithDots(loan) + ' VNĐ';
             loanInput.setAttribute('data-value', loan);
@@ -1057,27 +1868,25 @@
             loanInput.value = '';
             loanInput.setAttribute('data-value', '0');
         }
-        
         calculateMonthlyPayment();
     }
 
     function calculateMonthlyPayment() {
         let amount = 0;
-        
         if (currentCategory === 'Trả Góp Máy') {
             amount = parseInt(document.getElementById('loan_amount_input').getAttribute('data-value')) || 0;
         } else {
             amount = parseFloat(document.getElementById('loan_amount_select').value) || 0;
         }
 
-        const months = parseInt(document.getElementById('loan_term').value);
+        const periods = parseInt(document.getElementById('loan_term').value);
         const monthlyInput = document.getElementById('monthly_payment');
 
-        if (amount > 0 && months) {
-            const monthlyPayment = (amount + (amount * 0.075 * months)) / months;
-            monthlyInput.value = formatCurrencyWithDots(Math.round(monthlyPayment)) + ' VNĐ';
-        } else { 
-            monthlyInput.value = ''; 
+        if (amount > 0 && periods) {
+            const perPeriod = (amount + (amount * 0.075 * periods)) / periods;
+            monthlyInput.value = formatCurrencyWithDots(Math.round(perPeriod)) + ' VNĐ';
+        } else {
+            monthlyInput.value = '';
         }
     }
 
@@ -1089,7 +1898,6 @@
 
     function validatePhoneInput(inputEl) {
         if (inputEl.offsetParent === null) return true;
-
         const val = inputEl.value.trim();
         const errEl = document.getElementById(`error-${inputEl.id}`);
         const phoneRegex = /^0\d{9}$/;
@@ -1099,16 +1907,14 @@
             if (errEl) errEl.style.display = 'none';
             return true;
         }
-
         if (!phoneRegex.test(val)) {
             inputEl.classList.add('input-error');
             if (errEl) errEl.style.display = 'block';
             return false;
-        } else {
-            inputEl.classList.remove('input-error');
-            if (errEl) errEl.style.display = 'none';
-            return true;
         }
+        inputEl.classList.remove('input-error');
+        if (errEl) errEl.style.display = 'none';
+        return true;
     }
 
     document.querySelectorAll('.phone-input').forEach(input => {
@@ -1116,14 +1922,11 @@
             this.value = this.value.replace(/[^0-9]/g, '');
             validatePhoneInput(this);
         });
-        input.addEventListener('blur', function() {
-            validatePhoneInput(this);
-        });
+        input.addEventListener('blur', function() { validatePhoneInput(this); });
     });
 
     function validateImeiInput(inputEl) {
         if (inputEl.offsetParent === null) return true;
-
         const val = inputEl.value.trim();
         const errEl = document.getElementById(`error-${inputEl.id}`);
         const imeiRegex = /^\d{15}$/;
@@ -1133,16 +1936,14 @@
             if (errEl) errEl.style.display = 'none';
             return true;
         }
-
         if (!imeiRegex.test(val)) {
             inputEl.classList.add('input-error');
             if (errEl) errEl.style.display = 'block';
             return false;
-        } else {
-            inputEl.classList.remove('input-error');
-            if (errEl) errEl.style.display = 'none';
-            return true;
         }
+        inputEl.classList.remove('input-error');
+        if (errEl) errEl.style.display = 'none';
+        return true;
     }
 
     document.querySelectorAll('.imei-input').forEach(input => {
@@ -1150,26 +1951,14 @@
             this.value = this.value.replace(/[^0-9]/g, '');
             validateImeiInput(this);
         });
-        input.addEventListener('blur', function() {
-            validateImeiInput(this);
-        });
+        input.addEventListener('blur', function() { validateImeiInput(this); });
     });
 
-    function triggerCamera(inputId) {
-        document.getElementById(inputId).click();
-    }
+    function triggerCamera(inputId) { document.getElementById(inputId).click(); }
 
     function handleNativeCapture(type, inputEl) {
         const file = inputEl.files[0];
-        if (file) {
-            imagesData[type] = file;
-            const preview = document.getElementById(`preview-${type}`);
-            preview.src = URL.createObjectURL(file);
-            preview.style.display = 'block';
-
-            const labelSpan = document.getElementById(`label-${type}`);
-            if (labelSpan) labelSpan.innerText = '🔄 Đổi ảnh khác';
-        }
+        if (file) processSelectedImage(type, file);
     }
 
     ['cccd_front', 'cccd_back', 'portrait'].forEach(type => {
@@ -1179,10 +1968,7 @@
             for (let item of items) {
                 if (item.type.indexOf('image') !== -1) {
                     const blob = item.getAsFile();
-                    imagesData[type] = blob;
-                    const preview = document.getElementById(`preview-${type}`);
-                    preview.src = URL.createObjectURL(blob);
-                    preview.style.display = 'block';
+                    processSelectedImage(type, blob);
                     break;
                 }
             }
@@ -1192,7 +1978,7 @@
     document.getElementById('telegramForm').addEventListener('submit', async function(e) {
         e.preventDefault();
         const statusDiv = document.getElementById('status');
-        
+
         let isPhoneValid = true;
         let firstErrInput = null;
 
@@ -1218,36 +2004,42 @@
         });
 
         if (!isPhoneValid || !isImeiValid) {
-            alert('❌ Vui lòng kiểm tra lại các thông tin bị lỗi viền đỏ (Số điện thoại / IMEI)!');
+            showToast('❌ Vui lòng kiểm tra lại các thông tin bị lỗi viền đỏ (Số điện thoại / IMEI)!', 'error');
             statusDiv.style.color = '#f87171';
             statusDiv.innerText = '❌ Vui lòng kiểm tra lại thông tin bị đỏ (SĐT / IMEI)!';
             if (firstErrInput) firstErrInput.focus();
             return;
         }
 
+        const captchaAnswer = document.getElementById('formCaptchaAnswer').value.trim();
+
         if (!currentAccount) {
             const reqFields = document.querySelectorAll('.req-field');
             for (let el of reqFields) {
-                if (el.tagName === 'SPAN') continue; 
+                if (el.tagName === 'SPAN') continue;
                 if (el.offsetParent !== null) {
                     const val = el.value || '';
                     if (!val.trim()) {
-                        let fieldName = el.previousElementSibling ? el.previousElementSibling.innerText.replace('*','').trim() : "thông tin";
-                        if (!el.previousElementSibling && el.parentElement.querySelector('label')) {
-                            fieldName = el.parentElement.querySelector('label').innerText.replace('*','').trim();
-                        }
-                        alert(`❌ Cảnh báo: Vui lòng điền ĐẦY ĐỦ các thông tin bắt buộc (${fieldName})!`);
+                        let fieldName = 'thông tin';
+                        const parentLabel = el.parentElement.querySelector('label');
+                        if (parentLabel) fieldName = parentLabel.innerText.replace('*', '').trim();
+                        showToast(`❌ Vui lòng điền ĐẦY ĐỦ các thông tin bắt buộc (${fieldName})!`, 'error');
                         statusDiv.style.color = '#f87171';
                         statusDiv.innerText = '❌ Vui lòng điền đầy đủ thông tin!';
-                        el.focus(); 
+                        el.focus();
                         return;
                     }
                 }
             }
             if (!imagesData.cccd_front || !imagesData.cccd_back || !imagesData.portrait) {
-                alert('❌ Vui lòng CHỤP ĐỦ 3 ẢNH hồ sơ (CCCD 2 mặt + Ảnh chân dung)!');
+                showToast('❌ Vui lòng CHỤP ĐỦ 3 ẢNH hồ sơ (CCCD 2 mặt + Ảnh chân dung)!', 'error');
                 statusDiv.style.color = '#f87171';
                 statusDiv.innerText = '❌ Vui lòng chụp đủ 3 ảnh!';
+                return;
+            }
+            if (!captchaAnswer) {
+                showToast('❌ Vui lòng nhập kết quả phép tính bảo vệ!', 'error');
+                document.getElementById('formCaptchaAnswer').focus();
                 return;
             }
         }
@@ -1267,11 +2059,14 @@
 
         const formData = new FormData();
         formData.append('category', currentCategory);
-        
+        formData.append('website_url', document.getElementById('formHpWebsite').value);
+        formData.append('captcha_token', captchaTokens.form);
+        formData.append('captcha_answer', captchaAnswer);
+
         if (currentCategory === 'Vay Tiêu Dùng') {
             formData.append('vtd_type', getValue('vtd_type'));
         }
-        
+
         // Các trường chung
         formData.append('fullname', getValue('fullname'));
         formData.append('address', getValue('address'));
@@ -1291,11 +2086,11 @@
         formData.append('ref2_phone', getValue('ref2_phone'));
 
         // Máy
-        formData.append('device_type', getValue('device_type')); 
+        formData.append('device_type', getValue('device_type'));
         formData.append('device_color', getValue('device_color'));
-        formData.append('device_storage', getValue('device_storage')); 
+        formData.append('device_storage', getValue('device_storage'));
         formData.append('imei', getValue('imei'));
-        
+
         // Vay & Góp
         let loan_amount_val = '';
         if (currentCategory === 'Vay Tiêu Dùng') {
@@ -1318,11 +2113,11 @@
             formData.append('store_address', getValue('store_address'));
         } else {
             const type = getValue('vtd_type');
-            if(type === 'icloud') {
+            if (type === 'icloud') {
                 formData.append('server', getValue('server'));
                 formData.append('ctv', getValue('ctv'));
                 formData.append('install_staff', getValue('install_staff'));
-            } else if(type === 'store') {
+            } else if (type === 'store') {
                 formData.append('store_name', getValue('store_name'));
                 formData.append('store_phone', getValue('store_phone'));
                 formData.append('store_address', getValue('store_address'));
@@ -1334,24 +2129,31 @@
         if (imagesData.portrait) formData.append('portrait', imagesData.portrait);
 
         try {
+            const headers = {};
+            if (adminToken) headers['X-Admin-Token'] = adminToken;
+
             const response = await fetch('/api/submit-form', {
                 method: 'POST',
+                headers,
                 body: formData
             });
             const result = await response.json();
 
             if (result.success) {
-                alert('✅ ĐÃ GỬI HỒ SƠ THÀNH CÔNG!');
+                showToast('✅ ĐÃ GỬI HỒ SƠ THÀNH CÔNG!', 'success');
                 statusDiv.style.color = 'var(--primary)';
                 statusDiv.innerText = '✅ Đã gửi hồ sơ thành công!';
+
+                clearFormDraft(false);
                 document.getElementById('telegramForm').reset();
-                
                 document.getElementById('term1').checked = false;
                 document.getElementById('term2').checked = false;
-                
+
                 ['cccd_front', 'cccd_back', 'portrait'].forEach(type => {
                     imagesData[type] = null;
                     document.getElementById(`preview-${type}`).style.display = 'none';
+                    const comp = document.getElementById(`compress-${type}`);
+                    if (comp) comp.style.display = 'none';
                     const labelSpan = document.getElementById(`label-${type}`);
                     if (labelSpan) {
                         labelSpan.innerText = (type === 'portrait') ? 'Mở Cam Trước Selfie' : 'Mở Camera Điện Thoại';
@@ -1359,22 +2161,23 @@
                 });
                 document.querySelectorAll('.error-msg').forEach(el => el.style.display = 'none');
                 document.querySelectorAll('.input-error').forEach(el => el.classList.remove('input-error'));
-                
-                if(currentCategory === 'Vay Tiêu Dùng') {
+
+                if (currentCategory === 'Vay Tiêu Dùng') {
                     document.querySelectorAll('.group-store').forEach(el => el.style.display = 'none');
                     document.querySelectorAll('.group-icloud').forEach(el => el.style.display = 'none');
                 }
-
+                if (!currentAccount) loadCaptcha('form');
             } else {
+                if (result.code === 'CAPTCHA_INVALID') loadCaptcha('form');
                 throw new Error(result.message);
             }
         } catch (error) {
-            alert('❌ Lỗi gửi hồ sơ: ' + error.message);
+            showToast('❌ Lỗi gửi hồ sơ: ' + error.message, 'error');
             statusDiv.style.color = '#f87171';
             statusDiv.innerText = '❌ Lỗi gửi hồ sơ: ' + error.message;
         } finally {
             submitBtn.innerHTML = originalBtnText;
-            toggleSubmitButton(); 
+            toggleSubmitButton();
         }
     });
 
@@ -1383,6 +2186,7 @@
         initLoanOptions();
         applyRolePermissions();
         bindCalcEvents();
+        bindDraftEvents();
         updateQuickCalc();
     };
 </script>
